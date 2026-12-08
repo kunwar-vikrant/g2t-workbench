@@ -33,6 +33,8 @@ Open `http://127.0.0.1:8787` and load the synthetic demo. The comparison rehears
 
 ## Replay historical research
 
+The [restricted input handoff](RESTRICTED_INPUTS.md) lists the provider files, their checksums, and the original run artifacts that researchers need for an authorized replay.
+
 1. **TESLA.** Obtain the original Table S4 using the source URL and SHA-256 in the [validation report](../outputs/research_validation_v02.md). Install `scripts/requirements-validation.txt` in a research environment and run the report’s `prepare` and `evaluate` commands with new output paths. The report also identifies the pVACtools revision and source files for HCC1395.
 2. **NCI, IMPROVE, and canine data.** Follow [the research workflow](RESEARCH_WORKFLOW.md) and the source manifests in `outputs/`. Run `PYTHONPATH=src python scripts/fetch_independent_sources.py` to obtain and check the original IMPROVE and canine archives. The other `scripts/fetch_*_sources.py` commands cover additional source sets. Check source access and reuse terms independently.
 3. **Provider and v04.** Follow the [provider run notes](../outputs/provider_review_20261123/README.txt) and [v04 run notes](../outputs/assay_development_v04_20261123/README.txt). Supply the original provider archive and environment export through approved access. Set `G2T_PROVIDER_ARCHIVE` to the authorized archive path when preparing the v04 cache. Exact replay also depends on earlier v03 split and row-level intermediates. The archived reports can be reviewed on their own.
