@@ -1,0 +1,21 @@
+{
+  "C_grid": [
+    0.0,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "baseline_option": "C=0 gives the original RNA model",
+  "cohorts": "Same 4850 bladder and 177 NEO-STIM candidates; source calls and tie rules unchanged",
+  "features": "Mean Kyte-Doolittle hydropathy and fraction F/Y/W in peptide positions 4 through penultimate",
+  "mechanism": "Central peptide residue chemistry as an approximate T-cell-facing sequence proxy",
+  "model": "Frozen EL/RNA logit offset plus two signed fitted features; within-patient positive-negative pairwise logistic ranking loss, equal weight per informative patient, L2 on added coefficients",
+  "primary_test": "Bladder to NEO-STIM transport. Purge NEO-STIM one-edit/I-L sequence families from bladder fitting before all selection; lock fitted model before target evaluation",
+  "purging": "Same patient, same DNA variant, exact and one-edit peptides after I/L canonicalization at both outer and inner boundaries",
+  "reporting": "Report both tests, all baseline-option selections, descriptive patient bootstrap and unresolved-call bounds; no automatic promotion",
+  "scope": "Additional exploratory hypothesis after diagnosis and failed reweighting controls; all outcomes previously inspected",
+  "secondary_test": "Outer leave-one-bladder-patient-out nested validation",
+  "selection": "Three deterministic patient-group inner folds, maximize mean confirmed hits at ten, prefer smaller C on ties",
+  "source_rationale": "https://doi.org/10.3389/fimmu.2024.1360281",
+  "structure_limitation": "A fixed positional proxy does not establish actual allele-specific TCR contacts"
+}

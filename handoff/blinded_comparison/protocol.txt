@@ -1,0 +1,158 @@
+Blinded comparison of two human tumor assay rankers
+G2T v04 | Protocol and coordinator guide
+
+Purpose
+Compare the number of assay-confirmed positives each ranker finds at the same
+per-patient nomination budget. Both rankers start from the same site-curated
+inventory of human tumor peptide–HLA assay units. The challenger combines the EL
+percentile with bounded expression. The comparator uses the EL percentile alone.
+Use this package to evaluate a ranking method for a specified research assay.
+
+Before enrollment
+1. The study lead and statistician document the population, candidate eligibility
+   and deduplication rules, endpoint, final assay call rules, enrollment target,
+   and analysis plan. Specify a clinically or operationally meaningful gain in
+   confirmed hits per patient. Choose sample size using plausible paired
+   patient differences, overlap, and assay completion rates. Use a pilot to
+   estimate feasibility if those inputs are unavailable. The example settings
+   are for a dry run and have no sample size justification.
+2. Use a newly enrolled cohort with outcomes withheld from the scoring
+   coordinator. Review donor and data overlap against development and previously
+   inspected cohorts. Record unresolved overlap and how it affects interpretation.
+   Keep the approved study documents and input snapshots with the coordinator.
+3. The data lead documents the EL rank producer/version and verifies that the
+   scale is a percentage from 0 to 100, with lower values stronger. The data
+   lead records the abundance calculation, aggregation level, missing-value
+   rules, and units. Review their equivalence to the provider's Quantification
+   field before applying the challenger. Prior development found differences
+   between that field and Quant_with_TPM. A generic expression column, even one
+   labeled TPM, does not establish equivalence.
+4. The lab lead records the endpoint, final call rule, assay QC, and handling of
+   repeats, batch effects, reagent failures, and deviations in their study SOP.
+   Keep the assay method and call rule consistent across nominations. The lab
+   uses its existing approved registry to resolve opaque unit references.
+
+Required inputs
+Use JSON, UTF-8. Field names are exact. Duplicate keys and extra fields are
+rejected. Identifier fields are opaque references starting with an ASCII
+letter, then up to 79 ASCII letters, digits, periods, underscores or hyphens.
+Use coded references issued at the site. Keep identity crosswalks, genomic
+files, sequences, HLA details, and source assay records in the site registry.
+
+Plan JSON fields (see demo_study.json)
+  study_id                       Study reference repeated in the inventory
+  mode                           "prospective" for a new study or "demo"
+  species                        "human"
+  cohort_id                      New cohort reference
+  eligibility_rule_ref           Population and unit eligibility document
+  candidate_pool_ref             Locked inventory and deduplication specification
+  donor_overlap_review_ref       Review of prior exposure and donor overlap
+  el_predictor_ref               Tool, version and feature definition record
+  expression_method_ref          Abundance definition and source record
+  expression_review_ref          Site review of cross-study input compatibility
+  assay_endpoint_ref             Research assay endpoint reference
+  assay_call_rule_ref            Final status, QC and repeat policy reference
+  analysis_design_ref            Signed plan, enrollment basis and decision rule
+  target_patients                Minimum enrolled eligible patients, integer >= 2
+  k                              Nominations per model per patient, 1–100
+  min_mean_gain                  Required mean extra confirmed hits per patient,
+                                 >= 0 and strictly less than k
+  min_interpretable_fraction     Minimum interpretable fraction in each arm,
+                                 greater than 0 and at most 1
+
+Candidate inventory JSON fields (see demo_candidates.json)
+  study_id                       Same as the plan
+  patients                       Array of screened participants
+    subject_ref                  One coded reference per distinct participant
+    units                        Array of candidate units, may be empty
+      unit_ref                   Globally unique site registry reference to
+                                 one subject-specific peptide–HLA assay unit
+      el_percentile              Finite numeric value in [0, 100], or null
+      expression                 Finite nonnegative compatible abundance, or null
+
+The exporter must assign one unit_ref per distinct assay unit and remove aliases
+before submission. The tool checks ID uniqueness. It cannot verify biological
+identity, feature provenance, or donor relationships from opaque references.
+The registry provides the subject/assay material and typed HLA context when the
+lab resolves each reference. The scoring program needs only the two numeric
+features. Include screened patients with no eligible units so they are counted.
+Null features exclude a unit from both rankings. If fewer than k units remain,
+the patient is excluded from the paired comparison before call access. Track
+these exclusions and the resulting changes to the study population.
+
+Frozen scoring and handoff
+Run these commands from this package directory with Python 3.11 or newer.
+The parent of the run folder must exist. Choose a new run path for each study.
+
+  python3 compare.py freeze --plan study.json --candidates candidates.json --run ./study_run
+  python3 compare.py receipt --run ./study_run
+
+Freeze evaluates the exported v04 coefficients without refitting or calibration.
+The challenger clips transformed inputs at bounds learned in NCI development.
+The baseline preserves the prior EL-only scoring equation. Ties use a stable
+hash of study, subject and unit references, shared across arms. The top k from
+each model form a union of k to 2k units per eligible patient. Overlap reduces
+lab workload. Each unit appears once, with a random blind ID, in shuffled order.
+The per-model budget is k. The lab should budget for up to 2k distinct units per
+eligible patient, plus its own assay controls and repeats.
+
+Before any study outcomes are reviewed, record the receipt checksum with the
+study lead or in a separately held institutional record. Keep the plan, input
+inventory, registries, and run's private/ folder in coordinator storage. Give
+the authorized lab only the run's lab/ folder and access to the site's unit
+registry that omits nominations and scores. Record when and to whom it is
+released. The lab knows which assay unit to process and is blinded to its model
+membership, rank, and score. Keep the arm key inaccessible to lab call reviewers.
+If a freeze fails before a receipt is produced, use a new empty run directory.
+
+Results and unblinding
+The lab returns a separate copy of results_template.json with a final call for
+every issued blind ID. Follow START_HERE.txt in the generated lab folder.
+Keep the shipped list and template unchanged as evidence of what was issued.
+The lab lead confirms the final calls and reconciles deviations while blinded.
+
+  python3 compare.py lock-results --run ./study_run --results returned_results.json --receipt-sha256 FROZEN_SHA256
+  python3 compare.py lock-digest --run ./study_run
+  python3 compare.py analyze --run ./study_run --receipt-sha256 FROZEN_SHA256 --lock-sha256 LOCKED_SHA256
+
+Replace FROZEN_SHA256 with the checksum recorded before release. Record the
+locked-results checksum with the study lead before unblinding, then substitute it
+for LOCKED_SHA256. Record the lab's signed result approval and any deviations
+with those checksums. The program rejects changed frozen files, mismatched run
+IDs, duplicate/missing result IDs and repeated lock or analysis writes. Retain
+the returned original file. Corrections after lock require a documented new
+analysis under the site's change procedure. The receipts establish file
+integrity relative to separately held checksums. Role separation and dated
+records establish who had access and when.
+
+Analysis and interpretation
+For each eligible patient, count assay-positive units within each model's fixed
+k list. Count shared positives once in each arm. Subtract binding-only hits from
+challenger hits and average across all eligible patients, including those with
+zero hits. Report status counts, interpretable yield, overlap and patient-level
+differences. Positive and negative calls are interpretable. Unresolved units
+include indeterminate, failed and not_tested. They add zero to observed positive
+counts and remain separately counted.
+
+For the sensitivity range, compare worst and best possible resolutions of
+unresolved arm-exclusive units. Shared unresolved units cancel in the paired
+difference. The report uses 5,000 paired patient bootstrap draws, seed 9041,
+with the 2.5th percentile of lower-bound gains and 97.5th percentile of upper-
+bound gains. This is a descriptive percentile interval, especially imprecise
+with few or unusually similar patients. The prespecified criterion requires
+the enrollment and interpretable-yield targets and a lower interval endpoint
+strictly above the minimum mean gain. The statistician should review whether
+this procedure suits the study design and sample size before signing the plan.
+The union supports a fixed-budget hit comparison. Full-pool recall, AUROC,
+average precision and calibration require suitable outcomes beyond this union.
+The result applies to the human assay endpoint and cohort under study.
+
+Dry run and evidence
+  python3 demo.py ./demo_run
+
+The dry run uses three fabricated patients and numeric features only. It writes
+the lab list, editable results template, sample completed return, and paired
+analysis. Demo mode records demo_only regardless of the observed gain.
+
+Reference for the common-pool ranking and targeted assay comparison design
+Wells et al., Cell (2020), https://pubmed.ncbi.nlm.nih.gov/33038342/

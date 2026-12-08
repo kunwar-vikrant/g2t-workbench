@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Genome-to-Therapy Workbench</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">G2T</span>
+        <div>
+          <h1>Genome-to-Therapy Workbench</h1>
+          <p>Auditable candidate prioritization for translational research</p>
+        </div>
+      </div>
+      <a class="button button-secondary" href="/validation/model-development/">Latest model comparison</a>
+      <span class="badge">Research use only</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">NEOANTIGEN MODULE · V0.2</p>
+          <h2>From molecular evidence to an explainable candidate portfolio.</h2>
+        </div>
+        <p class="intro-copy">
+          Review evidence dimensions, safety gates, uncertainty penalties, and clonal/HLA coverage.
+          This prototype accepts precomputed candidate features; it does not provide clinical advice.
+          <a href="/research-outreach/">Research requests and newly acquired datasets</a>.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <aside class="input-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step">01</p>
+              <h3>Case payload</h3>
+            </div>
+            <div class="input-actions">
+              <button id="load-demo" class="button button-secondary">Load demo</button>
+              <button id="load-reference" class="button button-secondary">Load HCC1395</button>
+            </div>
+          </div>
+          <label for="payload">Pseudonymized JSON</label>
+          <textarea id="payload" spellcheck="false" aria-describedby="payload-help"></textarea>
+          <p id="payload-help" class="help">Use pseudonymous IDs. Unknown measurements may be null. Review eligibility requires supporting artifacts configured by the operator; the synthetic demo remains excluded.</p>
+          <button id="analyze" class="button button-primary">Analyze candidates</button>
+          <p id="error" class="error" role="alert" hidden></p>
+        </aside>
+
+        <section class="results" aria-live="polite">
+          <div id="empty-state" class="empty panel">
+            <div class="empty-icon" aria-hidden="true">◎</div>
+            <h3>No analysis yet</h3>
+            <p>Load the synthetic demo case or provide a schema-valid research payload.</p>
+          </div>
+
+          <div id="result-content" hidden>
+            <div class="summary-grid">
+              <article class="metric panel">
+                <p>Analyzed</p>
+                <strong id="metric-total">—</strong>
+                <span>candidates</span>
+              </article>
+              <article class="metric panel">
+                <p>Review eligible</p>
+                <strong id="metric-eligible">—</strong>
+                <span>passed evidence gates</span>
+              </article>
+              <article class="metric panel accent">
+                <p>Portfolio</p>
+                <strong id="metric-selected">—</strong>
+                <span>selected targets</span>
+              </article>
+              <article class="metric panel">
+                <p>Priority score</p>
+                <strong id="metric-score">—</strong>
+                <span>uncalibrated research ranking</span>
+              </article>
+            </div>
+
+            <article class="panel portfolio-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="step">02</p>
+                  <h3>Portfolio coverage</h3>
+                </div>
+                <span id="case-label" class="case-label"></span>
+              </div>
+              <div class="coverage-grid">
+                <div><p>Targets</p><div id="selected-targets" class="chips"></div></div>
+                <div><p>HLA</p><div id="hla-coverage" class="chips"></div></div>
+                <div><p>Clones</p><div id="clone-coverage" class="chips"></div></div>
+              </div>
+            </article>
+
+            <article class="panel table-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="step">03</p>
+                  <h3>Candidate evidence</h3>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th><th>Candidate</th><th>Event</th><th>Priority</th><th>Candidate evidence</th><th>Status</th><th>Decision trace</th>
+                    </tr>
+                  </thead>
+                  <tbody id="candidate-table"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <details class="panel provenance-panel">
+              <summary>Provenance and audit record</summary>
+              <pre id="provenance"></pre>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      Computational research support only · Not a diagnosis, prescription, or manufacturing instruction
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

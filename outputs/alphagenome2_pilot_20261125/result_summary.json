@@ -1,0 +1,30 @@
+{
+  "amendments": [
+    "condition_resolution.json",
+    "tss_centering_amendment.json",
+    "boundary_amendment.json"
+  ],
+  "candidate_units": 177,
+  "comparison_scope": "Retrospective leave-one-patient-out evaluation of one nonnegative, regularized gene-expression feature added to the frozen v04 challenger.",
+  "confirmed_hits": {
+    "alphagenome_augmented": 18,
+    "binding_only": 18,
+    "challenger": 18
+  },
+  "coverage": "All 177 original candidates and all 7 patients retained",
+  "date": "2026-11-25",
+  "evaluation_sha256": "237c067d9d37be3dd377db0e6c895a654173468e2bc44df1d9f67c9c03fc262d",
+  "extra_hits_over_existing_challenger": 0,
+  "freeze_sha256": "6acd97334d908fa3b851683efa82e7dd0435983f061e5b8bb892d3de2cbb36c1",
+  "interpretation": "No additional confirmed hits in this pilot. Previously inspected cohort, reference-cell proxy, small patient count and conservative single-feature augmentation limit generalization.",
+  "live_api_validation": "All 113 exact gene identities, finite predicted values, source/code freezes, selected-track provenance and cache hashes verified.",
+  "nomination_overlap_with_existing_challenger": 70,
+  "nominations_per_arm": 70,
+  "patients": 7,
+  "prediction_manifest_sha256": "c57b3c7286455d6911cc8e027c277a19212f5975c6776010a4f2bc967771cc2d",
+  "real_gene_predictions": 113,
+  "reference_condition": "UBERON:0002097_CL:0000148",
+  "reference_condition_description": "Skin melanocyte reference; selected RNA track is imputed_supported",
+  "same_nominations_as_existing_challenger": true,
+  "status": "completed"
+}

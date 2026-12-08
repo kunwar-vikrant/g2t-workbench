@@ -1,0 +1,200 @@
+{
+  "experiment": "assay-development-v04",
+  "date": "2026-11-23",
+  "decision": "Promising human research challenger; retain binding-only comparator; no automatic replacement or clinical promotion.",
+  "diagnosed_failure": {
+    "fit_mutation_fraction_max": 0.625,
+    "fit_mutation_fraction_1_99": [
+      0.08333333333333333,
+      0.125
+    ],
+    "reserved_above_fit_max": 154,
+    "reserved_above_fit_max_positive": 0,
+    "old_scores_at_least_0_1": 112,
+    "old_scores_at_least_0_1_negative": 112,
+    "old_high_score_negative_and_above_fit_max": 111,
+    "scope": "post-hoc computational mechanism diagnosis; 0.1 is a descriptive score cutoff, not a clinical decision threshold"
+  },
+  "final_selected": "el_expression_C0.1",
+  "nested_internal_comparison": {
+    "new_procedure": {
+      "rows": 242422,
+      "patients": 45,
+      "positives": 70,
+      "prevalence": 0.0002887526709622064,
+      "auroc": 0.9793478965660338,
+      "average_precision": 0.04688156869379248,
+      "brier": 0.0002833048542236701,
+      "mean_score": 0.0002892207338733203,
+      "macro_patient_ap": 0.1660135559449925,
+      "macro_positive_patient_recall10": 0.40109427609427606,
+      "macro_all_patient_precision10": 0.05777777777777779,
+      "positive_patients": 36
+    },
+    "binding_only": {
+      "rows": 242422,
+      "patients": 45,
+      "positives": 70,
+      "prevalence": 0.0002887526709622064,
+      "auroc": 0.9815673365305718,
+      "average_precision": 0.03616153878992343,
+      "brier": 0.0002844520327288619,
+      "mean_score": 0.00028988243714398983,
+      "macro_patient_ap": 0.13809264847052447,
+      "macro_positive_patient_recall10": 0.3362794612794613,
+      "macro_all_patient_precision10": 0.04888888888888889,
+      "positive_patients": 36
+    }
+  },
+  "paired_internal_bootstrap": {
+    "replicates": 1000,
+    "seed": 904,
+    "unit": "patient",
+    "difference": "selected procedure minus binding-only",
+    "percentile_95": {
+      "macro_ap_difference": [
+        0.001200137490181309,
+        0.06044105817133875
+      ],
+      "macro_recall10_difference": [
+        -0.07292301829268293,
+        0.19824324324324322
+      ],
+      "brier_difference": [
+        -4.04692097393391e-06,
+        1.981458163859486e-06
+      ]
+    },
+    "scope": "internal descriptive uncertainty conditional on prior development and this fold assignment"
+  },
+  "secondary_comparisons": {
+    "Muller-HiTIDE-test": {
+      "selected": {
+        "rows": 1529,
+        "patients": 11,
+        "positives": 41,
+        "prevalence": 0.026814911706998037,
+        "auroc": 0.7064483346446369,
+        "average_precision": 0.10016800730603065,
+        "brier": 0.025930718297816034,
+        "mean_score": 0.005047626707331434,
+        "macro_patient_ap": 0.1365777883333544,
+        "macro_positive_patient_recall10": 0.1865079365079365,
+        "macro_all_patient_precision10": 0.08181818181818183,
+        "positive_patients": 9
+      },
+      "el_baseline": {
+        "rows": 1529,
+        "patients": 11,
+        "positives": 41,
+        "prevalence": 0.026814911706998037,
+        "auroc": 0.6720594020456334,
+        "average_precision": 0.0961697774115385,
+        "brier": 0.026143451454614622,
+        "mean_score": 0.004154882143080589,
+        "macro_patient_ap": 0.12054700049810234,
+        "macro_positive_patient_recall10": 0.13293650793650794,
+        "macro_all_patient_precision10": 0.07272727272727274,
+        "positive_patients": 9
+      }
+    },
+    "Muller-NCI-test": {
+      "selected": {
+        "rows": 121802,
+        "patients": 23,
+        "positives": 21,
+        "prevalence": 0.00017241096205316826,
+        "auroc": 0.9823566972875979,
+        "average_precision": 0.03119971899878071,
+        "brier": 0.0001767961620706945,
+        "mean_score": 0.00027561084372057217,
+        "macro_patient_ap": 0.2085474145877861,
+        "macro_positive_patient_recall10": 0.391025641025641,
+        "macro_all_patient_precision10": 0.034782608695652174,
+        "positive_patients": 13
+      },
+      "el_baseline": {
+        "rows": 121802,
+        "patients": 23,
+        "positives": 21,
+        "prevalence": 0.00017241096205316826,
+        "auroc": 0.9770333240661124,
+        "average_precision": 0.02237407109884047,
+        "brier": 0.0001749554788075938,
+        "mean_score": 0.0003052847394580865,
+        "macro_patient_ap": 0.153355743269043,
+        "macro_positive_patient_recall10": 0.35256410256410253,
+        "macro_all_patient_precision10": 0.03043478260869565,
+        "positive_patients": 13
+      }
+    },
+    "Muller-TESLA-test": {
+      "selected": {
+        "rows": 736,
+        "patients": 8,
+        "positives": 34,
+        "prevalence": 0.04619565217391304,
+        "auroc": 0.8484581866934807,
+        "average_precision": 0.26842581214443406,
+        "brier": 0.04223601796437349,
+        "mean_score": 0.010062483307030799,
+        "macro_patient_ap": 0.35220215154138224,
+        "macro_positive_patient_recall10": 0.4412878787878788,
+        "macro_all_patient_precision10": 0.15000000000000002,
+        "positive_patients": 8
+      },
+      "el_baseline": {
+        "rows": 736,
+        "patients": 8,
+        "positives": 34,
+        "prevalence": 0.04619565217391304,
+        "auroc": 0.8163650075414781,
+        "average_precision": 0.2066636927226302,
+        "brier": 0.043121453885939874,
+        "mean_score": 0.009699565684393792,
+        "macro_patient_ap": 0.3116578118810832,
+        "macro_positive_patient_recall10": 0.4299242424242424,
+        "macro_all_patient_precision10": 0.15000000000000002,
+        "positive_patients": 8
+      }
+    },
+    "former_reserved_12_patients": {
+      "selected": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.8656810035842293,
+        "average_precision": 0.15277156004779727,
+        "brier": 0.006952126384952655,
+        "mean_score": 0.0023708217226978035,
+        "macro_patient_ap": 0.2555949763396572,
+        "macro_positive_patient_recall10": 0.47222222222222227,
+        "macro_all_patient_precision10": 0.03333333333333333,
+        "positive_patients": 6
+      },
+      "el_baseline": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.8618279569892473,
+        "average_precision": 0.0703446553149851,
+        "brier": 0.007011962911298604,
+        "mean_score": 0.0036853973843904266,
+        "macro_patient_ap": 0.21310429321435612,
+        "macro_positive_patient_recall10": 0.638888888888889,
+        "macro_all_patient_precision10": 0.041666666666666664,
+        "positive_patients": 6
+      }
+    }
+  },
+  "all_secondary_outcomes_previously_inspected": true,
+  "fresh_external_validation": false,
+  "case_scorer_replaced": false,
+  "clinical_validation": false,
+  "canine_validation": false,
+  "software_tests_passed": 106,
+  "independent_numeric_verification_passed": true,
+  "interpretation": "Macro AP improved internally; top10 recall and Brier gains uncertain. Former-reserve top10 retrieval worsened despite higher AP. All metrics condition on supported experimentally assayed rows."
+}

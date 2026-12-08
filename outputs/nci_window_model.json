@@ -1,0 +1,559 @@
+{
+  "format": "g2t-research-0.1",
+  "plan_id": "nci-window-plan-01",
+  "plan_digest": "c114bf8a65f81fdb8e5cdc366497f0b46a57b2633080371d8830a04206369433",
+  "feature_names": [
+    "expression_decile",
+    "vaf_decile",
+    "rna_variant_present",
+    "sequence_length",
+    "hydrophobic_fraction"
+  ],
+  "weights": {
+    "preprocessing": {
+      "medians": [
+        6.0,
+        6.0,
+        1.0,
+        25.0,
+        0.4
+      ],
+      "mean": [
+        5.727089627391742,
+        6.068479355488419,
+        0.5460725075528701,
+        24.939577039274923,
+        0.3913650639361881,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.8459156594332424,
+        2.78688183754923,
+        0.49787279906395865,
+        3.5146613683390426,
+        0.11893554189165034,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "coefficients": [
+      0.9628706752429915,
+      0.24820263624180247,
+      0.4172272819291047,
+      0.05614846617793593,
+      0.36495942330405046,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intercept": -4.279228209298801
+  },
+  "selected_c": 0.1,
+  "calibration": {
+    "slope": 1.5068570995517636,
+    "intercept": 1.508672668416074,
+    "scope": "source-specific assay probability estimate, not treatment success or transferable prevalence"
+  },
+  "cv_development_only": [
+    {
+      "c": 0.1,
+      "fold_average_precision": [
+        0.10315918675653975,
+        0.15002681402552323,
+        0.1226831386877681,
+        0.07470268346273369,
+        0.07726763256138028
+      ],
+      "mean_average_precision": 0.10556789109878902
+    },
+    {
+      "c": 1.0,
+      "fold_average_precision": [
+        0.10289824262609211,
+        0.14930005614792352,
+        0.12221036693176912,
+        0.07426274100858868,
+        0.07714166658577358
+      ],
+      "mean_average_precision": 0.10516261466002941
+    },
+    {
+      "c": 10.0,
+      "fold_average_precision": [
+        0.10304684165270657,
+        0.14936948196445016,
+        0.12227322224044293,
+        0.07412948173441644,
+        0.07704539469701567
+      ],
+      "mean_average_precision": 0.10517288445780634
+    }
+  ],
+  "cv_fold_purges": [
+    {
+      "input_records": 3540,
+      "retained_records": 3540,
+      "excluded_records": 0,
+      "reason_counts": {},
+      "exclusions": []
+    },
+    {
+      "input_records": 3237,
+      "retained_records": 3237,
+      "excluded_records": 0,
+      "reason_counts": {},
+      "exclusions": []
+    },
+    {
+      "input_records": 3259,
+      "retained_records": 3257,
+      "excluded_records": 2,
+      "reason_counts": {
+        "single_substitution": 1,
+        "exact_sequence": 1
+      },
+      "exclusions": [
+        {
+          "dataset_id": "nci-nmer-development-v2-u1",
+          "record_id": "nci-row-000373",
+          "reasons": [
+            "single_substitution"
+          ]
+        },
+        {
+          "dataset_id": "nci-nmer-development-v2-u1",
+          "record_id": "nci-row-001452",
+          "reasons": [
+            "exact_sequence"
+          ]
+        }
+      ]
+    },
+    {
+      "input_records": 3090,
+      "retained_records": 3090,
+      "excluded_records": 0,
+      "reason_counts": {},
+      "exclusions": []
+    },
+    {
+      "input_records": 2762,
+      "retained_records": 2760,
+      "excluded_records": 2,
+      "reason_counts": {
+        "exact_sequence": 1,
+        "single_substitution": 1
+      },
+      "exclusions": [
+        {
+          "dataset_id": "nci-nmer-development-v2-u1",
+          "record_id": "nci-row-000099",
+          "reasons": [
+            "exact_sequence"
+          ]
+        },
+        {
+          "dataset_id": "nci-nmer-development-v2-u1",
+          "record_id": "nci-row-001129",
+          "reasons": [
+            "single_substitution"
+          ]
+        }
+      ]
+    }
+  ],
+  "duplicate_records_removed": [],
+  "test_feature_purge": {
+    "input_records": 4904,
+    "retained_records": 4868,
+    "excluded_records": 36,
+    "reason_counts": {
+      "exact_sequence": 25,
+      "single_substitution": 22
+    },
+    "exclusions": [
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-000093",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-000150",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-000280",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-000861",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-000940",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-001127",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-001173",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-001268",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-001532",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002023",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002194",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002530",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002730",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002767",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002802",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002834",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002902",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003104",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003200",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003287",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003338",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003488",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003570",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003680",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003761",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003845",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003895",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003957",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004059",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004099",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004163",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004265",
+        "reasons": [
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004749",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004785",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004873",
+        "reasons": [
+          "exact_sequence",
+          "single_substitution"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-004894",
+        "reasons": [
+          "exact_sequence"
+        ]
+      }
+    ]
+  },
+  "calibration_purge": {
+    "input_records": 3974,
+    "retained_records": 3972,
+    "excluded_records": 2,
+    "reason_counts": {
+      "exact_sequence": 2
+    },
+    "exclusions": [
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-002898",
+        "reasons": [
+          "exact_sequence"
+        ]
+      },
+      {
+        "dataset_id": "nci-nmer-development-v2-u1",
+        "record_id": "nci-row-003411",
+        "reasons": [
+          "exact_sequence"
+        ]
+      }
+    ]
+  },
+  "fit_patients": [
+    "NCI-Gartner-2021:NCI-1913",
+    "NCI-Gartner-2021:NCI-2224",
+    "NCI-Gartner-2021:NCI-2359",
+    "NCI-Gartner-2021:NCI-2369",
+    "NCI-Gartner-2021:NCI-2556",
+    "NCI-Gartner-2021:NCI-2591",
+    "NCI-Gartner-2021:NCI-3309",
+    "NCI-Gartner-2021:NCI-3466",
+    "NCI-Gartner-2021:NCI-3678",
+    "NCI-Gartner-2021:NCI-3713",
+    "NCI-Gartner-2021:NCI-3716",
+    "NCI-Gartner-2021:NCI-3784",
+    "NCI-Gartner-2021:NCI-3795",
+    "NCI-Gartner-2021:NCI-3879",
+    "NCI-Gartner-2021:NCI-3903",
+    "NCI-Gartner-2021:NCI-3919",
+    "NCI-Gartner-2021:NCI-3998",
+    "NCI-Gartner-2021:NCI-4000",
+    "NCI-Gartner-2021:NCI-4037",
+    "NCI-Gartner-2021:NCI-4046",
+    "NCI-Gartner-2021:NCI-4069",
+    "NCI-Gartner-2021:NCI-4071",
+    "NCI-Gartner-2021:NCI-4078",
+    "NCI-Gartner-2021:NCI-4081",
+    "NCI-Gartner-2021:NCI-4095",
+    "NCI-Gartner-2021:NCI-4110",
+    "NCI-Gartner-2021:NCI-4126",
+    "NCI-Gartner-2021:NCI-4129",
+    "NCI-Gartner-2021:NCI-4134",
+    "NCI-Gartner-2021:NCI-4136",
+    "NCI-Gartner-2021:NCI-4155",
+    "NCI-Gartner-2021:NCI-4158",
+    "NCI-Gartner-2021:NCI-4160",
+    "NCI-Gartner-2021:NCI-4186",
+    "NCI-Gartner-2021:NCI-4189",
+    "NCI-Gartner-2021:NCI-4196",
+    "NCI-Gartner-2021:NCI-4213",
+    "NCI-Gartner-2021:NCI-4234",
+    "NCI-Gartner-2021:NCI-4237",
+    "NCI-Gartner-2021:NCI-4238",
+    "NCI-Gartner-2021:NCI-4240",
+    "NCI-Gartner-2021:NCI-4245",
+    "NCI-Gartner-2021:NCI-4252",
+    "NCI-Gartner-2021:NCI-4258",
+    "NCI-Gartner-2021:NCI-4259",
+    "NCI-Gartner-2021:NCI-4266",
+    "NCI-Gartner-2021:NCI-4275",
+    "NCI-Gartner-2021:NCI-4281",
+    "NCI-Gartner-2021:NCI-4284",
+    "NCI-Gartner-2021:NCI-4298",
+    "NCI-Gartner-2021:NCI-4301",
+    "NCI-Gartner-2021:NCI-4320",
+    "NCI-Gartner-2021:NCI-4329",
+    "NCI-Gartner-2021:NCI-4335",
+    "NCI-Gartner-2021:NCI-4345",
+    "NCI-Gartner-2021:NCI-4346"
+  ],
+  "calibration_patients": [
+    "NCI-Gartner-2021:NCI-2098",
+    "NCI-Gartner-2021:NCI-3775",
+    "NCI-Gartner-2021:NCI-4077",
+    "NCI-Gartner-2021:NCI-4149",
+    "NCI-Gartner-2021:NCI-4177",
+    "NCI-Gartner-2021:NCI-4180",
+    "NCI-Gartner-2021:NCI-4235",
+    "NCI-Gartner-2021:NCI-4244",
+    "NCI-Gartner-2021:NCI-4246",
+    "NCI-Gartner-2021:NCI-4278",
+    "NCI-Gartner-2021:NCI-4287",
+    "NCI-Gartner-2021:NCI-4316",
+    "NCI-Gartner-2021:NCI-4317",
+    "NCI-Gartner-2021:NCI-4326"
+  ],
+  "fit_records": 3972,
+  "fit_positives": 106,
+  "calibration_records": 894,
+  "calibration_positives": 27,
+  "fit_record_digest": "0990ef85d76328a89fa0d7782a221e03fe243b6612c5c2fc73dbb687edefe133",
+  "versions": {
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "code_fingerprint": "93c399bfbb022d50f102e20aae0431387d13c21902bfc026f67f5eaffe086bb2",
+  "clinical_use": "prohibited; no eligibility or medicine design connection"
+}

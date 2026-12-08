@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-23",
+  "sources": [
+    {
+      "file": "improve_data.zip",
+      "source_url": "https://raw.githubusercontent.com/SRHgroup/IMPROVE_paper/main/data.zip",
+      "publication": "https://doi.org/10.3389/fimmu.2024.1360281",
+      "sha256": "adf02eb5054a8aa4b6eccd3b6e0ff1200889d41ae05655fd6e55c5c347f720d9",
+      "bytes": 103626234,
+      "local_path": "work/independent_validation_20261123/improve_data.zip",
+      "license_note": "Article CC BY 4.0; repository/data archive has no separately verified license here. Retain attribution and check source terms before redistribution."
+    },
+    {
+      "file": "canine_00104_supplement.zip",
+      "source_url": "https://mdpi-res.com/d_attachment/cells/cells-12-01097/article_deploy/cells-12-01097-s001.zip",
+      "publication": "https://doi.org/10.3390/cells12071097",
+      "sha256": "c1488cb899f3f57e5077db4086b1b6e93ef95762592a85b3a0bdc42c813548b4",
+      "bytes": 289115,
+      "local_path": "work/independent_validation_20261123/canine_00104_supplement.zip",
+      "license_note": "Article/supplement CC BY 4.0; Sun et al., Cells 2023."
+    }
+  ],
+  "member_sha256": {
+    "data/01_data/01_Validated_neoepitopes.txt": "b27854c98a34b6bb83af248979cc3ea121534fa2e8d9e97415654dc0c0a95c95",
+    "data/01_data/01_cedar_benchmark_neoepitopes.tsv": "8ffee8e234eae7ecd7098a28d54648f5714b368f2e7b90db5e8658e453dde34d",
+    "data/02_feature_data/02_Benchmark_neoepitopes_calculated_features.tsv": "97f25ed1cd0112651885d74992d370e09da64d414db170478eaa96b5521360ea"
+  },
+  "acquisition": "Original public archives fetched and checked; no downloaded source code, pickle, RData or pretrained weights executed.",
+  "selection_review": [
+    {
+      "source": "IMPROVE development + CEDAR authors export",
+      "decision": "separate human peptide benchmark",
+      "gap": "external patient and publication IDs absent; patient/study independence unverified"
+    },
+    {
+      "source": "Sun et al. 2023 Table S1",
+      "decision": "canine DLA binding component dataset",
+      "gap": "18 preselected peptides, one allele, mostly viral; no installed canine predictor or cancer T-cell outcomes"
+    },
+    {
+      "source": "Kaabinejadian et al. 2026 tumor ligand Data S2\u2013S6",
+      "decision": "previous presentation-positive audit retained",
+      "gap": "detected ligands do not supply assayed T-cell negative examples"
+    },
+    {
+      "source": "Previously inspected NCI held-out table",
+      "decision": "reproduction only",
+      "gap": "already used and inspected; cannot become an independent test again"
+    },
+    {
+      "source": "Canine glioma NanoString public files",
+      "decision": "gene-count audit only",
+      "gap": "not mutation-level vaccine target outcomes"
+    },
+    {
+      "source": "MHCflurry DLA historical audit",
+      "decision": "reviewed as a possible future canine predictor, not installed or substituted",
+      "url": "https://www.openvax.org/mhcflurry/dla_validation.html",
+      "gap": "official audit reports unresolved complete lineage and zero verified-disjoint samples; execution support is not independence"
+    }
+  ]
+}

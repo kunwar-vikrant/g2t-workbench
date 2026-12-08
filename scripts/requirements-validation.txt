@@ -1,0 +1,5 @@
+# Optional analysis-only dependencies used for the recorded TESLA extraction.
+# The workbench API and core evaluation functions use the standard library.
+pandas==2.2.3
+numpy==2.3.5
+openpyxl==3.1.5

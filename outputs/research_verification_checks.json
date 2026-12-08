@@ -1,0 +1,26 @@
+{
+  "registry_integrity": {
+    "verified": true,
+    "event_count": 11,
+    "head_hash": "5d8024ab16d300afc46f685749606eded335dfc77f6773b065ec9b3909b02478",
+    "scope": "local integrity; no external timestamp, authority, or blindness attestation"
+  },
+  "frozen_prediction_digest": "a82c9ddea9890b8a9c250ce4549f430880f03ee3591a506caa1e455f827fc60f",
+  "manual_equation_max_absolute_error": 0.0,
+  "sklearn_reference_metrics": {
+    "auroc": 0.8499112211760858,
+    "average_precision": 0.05680855861605993,
+    "brier_score": 0.012715207992779105,
+    "mean_predicted_probability": 0.02465205345837198,
+    "observed_prevalence": 0.012208067940552018,
+    "test_prevalence_constant_brier_descriptive_only": 0.012059031017710883
+  },
+  "original_v02_core_unchanged": true,
+  "fit_calibration_patients_disjoint": true,
+  "tests_run": 49,
+  "failures": 0,
+  "errors": 0,
+  "skips": [],
+  "checks_passed": true,
+  "scope": "software and numeric regression checks, not biological or clinical validation"
+}

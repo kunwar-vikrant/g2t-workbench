@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-24",
+  "status": "no_qualifying_new_public_cohort_verified",
+  "comparison_run": false,
+  "protocol": {
+    "model": "frozen v04",
+    "baseline": "EL percentile",
+    "challenger": "EL percentile plus patient-matched tumor RNA expression",
+    "minimum_patients": 8,
+    "nominations_per_patient_per_arm": 10,
+    "eligibility": "A class I candidate with an exact patient, mutant peptide and HLA key, verified EL percentile, compatible measured tumor RNA expression and an interpretable assay result. Confirm patient and study independence before nomination.",
+    "outcome_access": "Checked source schemas, numeric coverage and published assay methods. No new candidate nominations, endpoint decoding or model evaluation."
+  },
+  "cohorts": [
+    {
+      "cohort": "Alban et al., CheckMate 153, NSCLC",
+      "publication": "https://doi.org/10.1038/s41591-024-03240-y",
+      "expression_source": {
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-024-03240-y/MediaObjects/41591_2024_3240_MOESM3_ESM.xlsx",
+        "sha256": "a055b38e7003a21688db89e4bd375eb6a611c6b95a22d39de320c2806238c5b6",
+        "sheet": "CountTableBMS153",
+        "public_gene_count_patients": 10,
+        "public_gene_count_samples": 20,
+        "measurement": "Raw gene counts"
+      },
+      "assay_source": {
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-024-03240-y/MediaObjects/41591_2024_3240_MOESM4_ESM.xlsx",
+        "sha256": "2d3c5293220bc2e4398c919a32126059a84c8d9d1a1cdf7383ef7ecb3add9c36",
+        "sheet": "maf",
+        "candidate_count_method": "Count rows with an 8–12-residue canonical amino-acid MT.Peptide.y and numeric MT.Score. Deduplicate by normalized patient ID, exact MT.Peptide.y and original HLA field. Counts precede assay status adjudication and HLA formatting normalization.",
+        "candidate_rows": 502,
+        "distinct_candidate_keys": 497,
+        "patients_with_candidate_rows": 14,
+        "patients_with_at_least_ten_distinct_candidate_keys": 13,
+        "score_note": "The paper reports NetMHCpan 4.1. The public MT.Score column still requires EL percentile verification or regeneration."
+      },
+      "join_rule": "Compare digits in maf.patient (Pt prefix optional) with digits in CountTableBMS153 headers Pt<ID>_pre and Pt<ID>_on.",
+      "patients_in_both": 3,
+      "distinct_candidate_keys_per_patient_in_both": [
+        23,
+        59,
+        67
+      ],
+      "controlled_sequence_accession": "https://ega-archive.org/datasets/EGAD00001011302",
+      "blocker": "At most three assay-linked patients have public raw RNA counts. Need compatible normalized expression and verified EL ranks in at least eight independently eligible patients."
+    },
+    {
+      "cohort": "Zhang et al., Fukuoka, mixed cancers",
+      "publication": "https://doi.org/10.3389/fimmu.2026.1829509",
+      "source_archive": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13286890/supplementaryFiles?includeInlineImage=false",
+      "archive_sha256": "49aebb3fafbec2b200247266aac8b4972d2b5502951781da243cd3d8e61b0613",
+      "member": "Table1.xlsx",
+      "sheet": "S1",
+      "candidates": 2317,
+      "patients": 352,
+      "patients_with_ten_distinct_peptide_hla_keys": 73,
+      "patients_with_ten_distinct_keys_and_numeric_elispot_ratio": 65,
+      "count_method": "Fill down the patient ID from consecutive patient-group headers. Deduplicate by patient ID, mutant peptide and listed HLA. Numeric ELISPOT coverage is a table coverage check.",
+      "blocker": "Table S1 lacks measured tumor RNA expression and verified EL percentiles. The assay uses post-vaccination ELISpot with autologous dendritic cells. The authors could not establish which class of T cells or which presented core accounted for the response."
+    },
+    {
+      "cohort": "Puig-Saus et al., metastatic melanoma",
+      "publication": "https://doi.org/10.1038/s41586-023-05787-1",
+      "supplement": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-05787-1/MediaObjects/41586_2023_5787_MOESM1_ESM.pdf",
+      "supplement_sha256": "e96cb9d519fba233a3cb1b6af493ed93d963317e0e6a0a34ed57983e7740b5e7",
+      "patients": 11,
+      "tables_checked": [
+        1,
+        2
+      ],
+      "blocker": "The supplement gives panel sizes and captured targets. It lacks a complete keyed list of screened positives and negatives and paired quantitative ranking features."
+    },
+    {
+      "cohort": "ExtDOC, oesophageal adenocarcinoma",
+      "publication": "https://doi.org/10.3389/fimmu.2026.1926114",
+      "patients_in_validation_subset": 14,
+      "initial_healthy_donor_screen_candidates": 27,
+      "candidates_advanced_to_patient_t_cell_evaluation": 24,
+      "blocker": "The study advanced a small, donor-screened subset to patient testing. It does not provide ten patient-specific assayed candidates for eight patients."
+    },
+    {
+      "cohort": "Tretter et al., ImmuNEO pan-cancer",
+      "publication": "https://doi.org/10.1038/s41467-023-39570-7",
+      "rna_data_access_correction": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10943035/",
+      "blocker": "Supplementary Table S4 provides RNA variant fractions and read depths, but no compatible expression measurement. The RNA sequencing accession is controlled access."
+    },
+    {
+      "cohort": "Blass et al., NeoVaxMI melanoma",
+      "publication": "https://doi.org/10.1016/j.cell.2025.06.019",
+      "patients_fully_vaccinated": 9,
+      "sequence_accession": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs003919.v1.p1",
+      "secondary_analysis": "https://doi.org/10.64898/2026.05.05.722287",
+      "blocker": "The primary vaccine response assay uses pools and then individual long vaccine peptides. The epiVIP preprint reuses the cohort with short epitope predictions, but a complete patient-matched set of directly assayed short peptide–HLA pairs with compatible RNA and EL rank was not verified."
+    }
+  ],
+  "prior_result": {
+    "file": "outputs/public_neostim_20261124/full_replay/evaluation.json",
+    "patients": 7,
+    "nominations_per_arm": 70,
+    "confirmed_hits_per_arm": 18
+  }
+}

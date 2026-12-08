@@ -1,0 +1,509 @@
+{
+  "format": "g2t-experimental-evaluation-0.2",
+  "dataset_id": "TESLA-Wells-2020-TableS4",
+  "endpoint": "t_cell_response",
+  "freeze_digest": "9f4b2954eb852b1290383e34b9afcba709f0d4035bb2cee83691e1f723192bb5",
+  "model_fingerprint": "154460e7be541bd09ba6107a076b8dfaf59d235229eaeae8da468946c2ab64e7",
+  "outcomes_digest": "3f8c72da87f0f84cd274f4ab1b297b34a0760fda2595831caec40d5f21e01a6c",
+  "source_artifact_verified": true,
+  "analysis_scope": "incomplete assay feature panel; sequencing and treatment eligibility are not evaluated",
+  "metrics": {
+    "candidate_count": 608,
+    "case_count": 6,
+    "positive_count": 37,
+    "positive_prevalence": 0.06085526315789474,
+    "auroc": 0.721943,
+    "average_precision": 0.1907373532906183,
+    "macro_precision_at_k": 0.21666666666666667,
+    "macro_recall_at_k": 0.3671652421652422,
+    "per_case": {
+      "TESLA-S4-P01": {
+        "candidates": 97,
+        "positive_count": 9,
+        "top_k": 10,
+        "hits": 5,
+        "precision": 0.5,
+        "recall": 0.5555555555555556
+      },
+      "TESLA-S4-P02": {
+        "candidates": 108,
+        "positive_count": 4,
+        "top_k": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "TESLA-S4-P03": {
+        "candidates": 97,
+        "positive_count": 13,
+        "top_k": 10,
+        "hits": 3,
+        "precision": 0.3,
+        "recall": 0.23076923076923078
+      },
+      "TESLA-S4-P10": {
+        "candidates": 73,
+        "positive_count": 3,
+        "top_k": 10,
+        "hits": 2,
+        "precision": 0.2,
+        "recall": 0.6666666666666666
+      },
+      "TESLA-S4-P12": {
+        "candidates": 89,
+        "positive_count": 4,
+        "top_k": 10,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "TESLA-S4-P16": {
+        "candidates": 144,
+        "positive_count": 4,
+        "top_k": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.25
+      }
+    }
+  },
+  "patient_cluster_bootstrap_95_intervals": {
+    "auroc": {
+      "lower": 0.618941,
+      "upper": 0.803027,
+      "valid_replicates": 500
+    },
+    "average_precision": {
+      "lower": 0.08793054633459307,
+      "upper": 0.3432001314501252,
+      "valid_replicates": 500
+    },
+    "macro_recall_at_k": {
+      "lower": 0.1987179487179487,
+      "upper": 0.5509259259259259,
+      "valid_replicates": 500
+    },
+    "macro_precision_at_k": {
+      "lower": 0.10000000000000002,
+      "upper": 0.35000000000000003,
+      "valid_replicates": 500
+    }
+  },
+  "bootstrap_replicates": 500,
+  "baselines": {
+    "baseline_expression": {
+      "coverage": 0.6644736842105263,
+      "metrics": null
+    },
+    "baseline_binding": {
+      "coverage": 1.0,
+      "metrics": {
+        "candidate_count": 608,
+        "case_count": 6,
+        "positive_count": 37,
+        "positive_prevalence": 0.06085526315789474,
+        "auroc": 0.747314,
+        "average_precision": 0.1496600831399612,
+        "macro_precision_at_k": 0.16666666666666666,
+        "macro_recall_at_k": 0.3311965811965812,
+        "per_case": {
+          "TESLA-S4-P01": {
+            "candidates": 97,
+            "positive_count": 9,
+            "top_k": 10,
+            "hits": 3,
+            "precision": 0.3,
+            "recall": 0.3333333333333333
+          },
+          "TESLA-S4-P02": {
+            "candidates": 108,
+            "positive_count": 4,
+            "top_k": 10,
+            "hits": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "TESLA-S4-P03": {
+            "candidates": 97,
+            "positive_count": 13,
+            "top_k": 10,
+            "hits": 2,
+            "precision": 0.2,
+            "recall": 0.15384615384615385
+          },
+          "TESLA-S4-P10": {
+            "candidates": 73,
+            "positive_count": 3,
+            "top_k": 10,
+            "hits": 3,
+            "precision": 0.3,
+            "recall": 1.0
+          },
+          "TESLA-S4-P12": {
+            "candidates": 89,
+            "positive_count": 4,
+            "top_k": 10,
+            "hits": 1,
+            "precision": 0.1,
+            "recall": 0.25
+          },
+          "TESLA-S4-P16": {
+            "candidates": 144,
+            "positive_count": 4,
+            "top_k": 10,
+            "hits": 1,
+            "precision": 0.1,
+            "recall": 0.25
+          }
+        }
+      }
+    },
+    "baseline_presentation": {
+      "coverage": 0.0,
+      "metrics": null
+    }
+  },
+  "hla_subgroups": {
+    "HLA-A*01:01": {
+      "candidate_count": 49,
+      "case_count": 2,
+      "positive_count": 3,
+      "positive_prevalence": 0.061224489795918366,
+      "auroc": 0.869565,
+      "average_precision": 0.7142857142857142,
+      "macro_precision_at_k": 0.15000000000000002,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P02": {
+          "candidates": 22,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 1.0
+        },
+        "TESLA-S4-P03": {
+          "candidates": 27,
+          "positive_count": 2,
+          "top_k": 10,
+          "hits": 2,
+          "precision": 0.2,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-A*02:01": {
+      "candidate_count": 239,
+      "case_count": 4,
+      "positive_count": 12,
+      "positive_prevalence": 0.0502092050209205,
+      "auroc": 0.707232,
+      "average_precision": 0.194690061128939,
+      "macro_precision_at_k": 0.125,
+      "macro_recall_at_k": 0.26785714285714285,
+      "per_case": {
+        "TESLA-S4-P01": {
+          "candidates": 48,
+          "positive_count": 7,
+          "top_k": 10,
+          "hits": 4,
+          "precision": 0.4,
+          "recall": 0.5714285714285714
+        },
+        "TESLA-S4-P02": {
+          "candidates": 79,
+          "positive_count": 2,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 0.5
+        },
+        "TESLA-S4-P12": {
+          "candidates": 42,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "TESLA-S4-P16": {
+          "candidates": 70,
+          "positive_count": 2,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "HLA-A*03:01": {
+      "candidate_count": 74,
+      "case_count": 2,
+      "positive_count": 11,
+      "positive_prevalence": 0.14864864864864866,
+      "auroc": 0.593074,
+      "average_precision": 0.2186998595107863,
+      "macro_precision_at_k": 0.15,
+      "macro_recall_at_k": 0.15,
+      "per_case": {
+        "TESLA-S4-P03": {
+          "candidates": 49,
+          "positive_count": 10,
+          "top_k": 10,
+          "hits": 3,
+          "precision": 0.3,
+          "recall": 0.3
+        },
+        "TESLA-S4-P12": {
+          "candidates": 25,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "HLA-A*11:01": {
+      "candidate_count": 35,
+      "case_count": 1,
+      "positive_count": 0,
+      "positive_prevalence": 0.0,
+      "auroc": null,
+      "average_precision": null,
+      "macro_precision_at_k": 0.0,
+      "macro_recall_at_k": null,
+      "per_case": {
+        "TESLA-S4-P16": {
+          "candidates": 35,
+          "positive_count": 0,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    "HLA-A*24:02": {
+      "candidate_count": 29,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.034482758620689655,
+      "auroc": 0.857143,
+      "average_precision": 0.2,
+      "macro_precision_at_k": 0.1,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P10": {
+          "candidates": 29,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-A*68:01": {
+      "candidate_count": 30,
+      "case_count": 1,
+      "positive_count": 2,
+      "positive_prevalence": 0.06666666666666667,
+      "auroc": 0.964286,
+      "average_precision": 0.5833333333333333,
+      "macro_precision_at_k": 0.2,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P01": {
+          "candidates": 30,
+          "positive_count": 2,
+          "top_k": 10,
+          "hits": 2,
+          "precision": 0.2,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-B*07:02": {
+      "candidate_count": 18,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.05555555555555555,
+      "auroc": 0.882353,
+      "average_precision": 0.3333333333333333,
+      "macro_precision_at_k": 0.1,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P12": {
+          "candidates": 18,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-B*08:01": {
+      "candidate_count": 48,
+      "case_count": 2,
+      "positive_count": 1,
+      "positive_prevalence": 0.020833333333333332,
+      "auroc": 0.978723,
+      "average_precision": 0.5,
+      "macro_precision_at_k": 0.05,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P03": {
+          "candidates": 21,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 1.0
+        },
+        "TESLA-S4-P10": {
+          "candidates": 27,
+          "positive_count": 0,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    "HLA-B*27:05": {
+      "candidate_count": 22,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.045454545454545456,
+      "auroc": 0.904762,
+      "average_precision": 0.3333333333333333,
+      "macro_precision_at_k": 0.1,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P16": {
+          "candidates": 22,
+          "positive_count": 1,
+          "top_k": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-B*44:02": {
+      "candidate_count": 46,
+      "case_count": 3,
+      "positive_count": 2,
+      "positive_prevalence": 0.043478260869565216,
+      "auroc": 0.795455,
+      "average_precision": 0.13942307692307693,
+      "macro_precision_at_k": 0.06666666666666667,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P01": {
+          "candidates": 19,
+          "positive_count": 0,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "TESLA-S4-P10": {
+          "candidates": 17,
+          "positive_count": 2,
+          "top_k": 10,
+          "hits": 2,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "TESLA-S4-P16": {
+          "candidates": 10,
+          "positive_count": 0,
+          "top_k": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    "HLA-B*57:01": {
+      "candidate_count": 7,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.14285714285714285,
+      "auroc": 0.833333,
+      "average_precision": 0.5,
+      "macro_precision_at_k": 0.14285714285714285,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P02": {
+          "candidates": 7,
+          "positive_count": 1,
+          "top_k": 7,
+          "hits": 1,
+          "precision": 0.14285714285714285,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-C*05:01": {
+      "candidate_count": 7,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.14285714285714285,
+      "auroc": 0.333333,
+      "average_precision": 0.2,
+      "macro_precision_at_k": 0.14285714285714285,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P16": {
+          "candidates": 7,
+          "positive_count": 1,
+          "top_k": 7,
+          "hits": 1,
+          "precision": 0.14285714285714285,
+          "recall": 1.0
+        }
+      }
+    },
+    "HLA-C*06:02": {
+      "candidate_count": 4,
+      "case_count": 1,
+      "positive_count": 1,
+      "positive_prevalence": 0.25,
+      "auroc": 0.666667,
+      "average_precision": 0.5,
+      "macro_precision_at_k": 0.25,
+      "macro_recall_at_k": 1.0,
+      "per_case": {
+        "TESLA-S4-P12": {
+          "candidates": 4,
+          "positive_count": 1,
+          "top_k": 4,
+          "hits": 1,
+          "precision": 0.25,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "calibration": "not assessed; research score is not a probability",
+  "clinical_readiness": "not established",
+  "limitations": [
+    "Independence and chronological locking require external audit; hashes are integrity checks.",
+    "Assay-negative is specific to the recorded experiment, not proof of universal non-immunogenicity.",
+    "HLA subgroups can overlap; small cohorts have unstable confidence intervals.",
+    "Evaluation requires complete outcome matching and does not infer untested labels.",
+    "Only predicted HLA binding and available tumor abundance are scored; other full-workbench features are absent.",
+    "This is retrospective exploratory evaluation after developing the software, without a registered protocol or independent assessor.",
+    "Pretrained NetMHCpan training overlap is not audited; the tested source peptides were preselected by study teams.",
+    "The dataset cannot validate normal-tissue safety, manufacturing, patient benefit, or sequencing accuracy."
+  ],
+  "feature_mapping": "TESLA S4 fixed mapping v1: predicted binding=500/(500+NETMHC_PAN_BINDING_AFFINITY); RNA expression=TUMOR_ABUNDANCE/(TUMOR_ABUNDANCE+2.5); missing abundance=null; all other numeric fields=null; no measured binding, stability, number-predicting, or assay labels used. Unit is a source assay row; repeated peptide/HLA pairs are retained and grouped by patient. Primary analysis=all source rows, top 10 per patient; no fitting or parameter search.",
+  "source_artifact_sha256": "5cd384753464e981712af15dffa3b8cb5a3c2c5026e8cd80894a17f9df6236fe",
+  "source_assay_row_count": 608,
+  "expression_missing_count": 204,
+  "repeated_patient_peptide_hla_rows": 3
+}

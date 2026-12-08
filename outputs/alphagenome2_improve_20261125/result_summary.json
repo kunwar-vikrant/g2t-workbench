@@ -1,0 +1,64 @@
+{
+  "additional_hits_from_AlphaGenome_nested_tuning": 0,
+  "additional_hits_from_AlphaGenome_primary": 0,
+  "biological_context": "Bladder organ bladder urothelial cell; imputed_supported RNA track",
+  "condition": "UBERON:0018707_CL:1001428",
+  "confirmed_hits": {
+    "EL_only": 11,
+    "EL_plus_measured_RNA": 12,
+    "plus_mutation_AlphaGenome_C1": 12,
+    "plus_mutation_AlphaGenome_C10": 12,
+    "plus_mutation_AlphaGenome_nested_tuning": 12,
+    "plus_mutation_AlphaGenome_primary": 12
+  },
+  "date": "2026-11-25",
+  "evaluated_candidates": 4850,
+  "excluded_candidates": {
+    "exact_target_gene_unavailable": 6,
+    "reference_mismatch": 1
+  },
+  "feature": "Signed mutation-specific predicted RNA effect on the exact source gene, GRCh38 REF and ALT supplied to AlphaGenome 2",
+  "files": {
+    "evaluation.json": "e65fbc1bdfb40e9e098f7f1451aa9fef5325e8c30f22be0d2a9e0f0a592077f1",
+    "feature_receipt.json": "74041da7da9a1f3d62b2252eb1684458a9d4d9be499f1c0f4bfa1c399e377b13",
+    "freeze.json": "8b3d974237317eb8e864a68b385e630be0192c3c6cd0937ff3926cb101e819f9",
+    "nested_evaluation.json": "329f5d441c9b70a05fc18d457d92ec9362fe344c520bad654e614e5f3588d405",
+    "nested_plan.json": "bfdd5d8d5e54d29b4c38c6b99f85594ce863a82f923911980baa67d251c1f5e5",
+    "nested_software_checks.json": "d19f90cffdee282aa544bf1255bf18ad7b2c0bb9f03a6d6710f6471b98486488",
+    "plan.json": "7c92a44fa2e66b2dd2ef921689f5305ddbadce6d39c5f4e653edd863dd0a5e29",
+    "prior_sequence_overlap.json": "703a994a38df0ef8aa8fc45714e9e5fa52c768092421fd4c90b4d9e642e7805b",
+    "software_checks.json": "981e53c3198c85c14f0e910b79e86ba650b01c971f4066e46929bdbbbd09e27e"
+  },
+  "initial_candidates": 4857,
+  "interpretation": "The mutation-specific AlphaGenome RNA-effect feature produced no additional assay-positive top-ten nominations in this experiment.",
+  "limitations": [
+    "Retrospective reused cohort, not a fresh external validation cohort",
+    "Reference-cell RNA predictions approximate tumor context",
+    "Only canonical single-base-substitution candidates with measured RNA and verified model-gene coverage were evaluated",
+    "Prior sequence overlap with development archives is recorded separately"
+  ],
+  "model_version": "AlphaGenome 2 ALL_FOLDS, SDK 2.0.0",
+  "nested_fitting": "Unpenalized intercept and nonnegative effect coefficient; C chosen from 0.1 through 10000 by inner patient-held-out logistic loss.",
+  "nested_nomination_overlap_with_existing_RNA_model": 240,
+  "nested_patients_better_tied_worse_than_existing_RNA_model": [
+    0,
+    24,
+    0
+  ],
+  "nominations_per_model": 240,
+  "nominations_per_patient_per_model": 10,
+  "patients": 24,
+  "primary_fitting": "Same conservative regularized addition as the preceding pilot, with C=1 and C=10 prespecified sensitivity checks.",
+  "status": "completed",
+  "study": "IMPROVE bladder cancer",
+  "unique_mutation_predictions": 2259,
+  "validation": "Outer leave-one-patient-out, exact/I-L peptide and identical DNA-variant purging. Nested C selection uses inner training patients only. All arms use identical eligibility.",
+  "verification": {
+    "240_interpretable_nominations_per_arm": true,
+    "all_24_patients_retained": true,
+    "all_prediction_hashes_and_source_archive_verified": true,
+    "direct_status_counts_match": true,
+    "nested_plan_declared_before_current_outcome_join": true,
+    "original_comparator_nomination_function_reproduced": true
+  }
+}

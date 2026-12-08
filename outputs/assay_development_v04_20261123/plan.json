@@ -1,0 +1,111 @@
+{
+  "experiment": "assay-development-v04",
+  "species": "human",
+  "purpose": "failure analysis and simpler challengers; no fresh external confirmation",
+  "development": "same 45 NCI fitting patients as v03; 11 NCI calibration patients never used for feature/model selection",
+  "nested_cv": "5 outer patient-group folds, 3 inner patient-group folds; exact/one-edit/I-L sequence purging at every boundary",
+  "candidates": [
+    {
+      "name": "el_baseline",
+      "indices": [
+        0
+      ],
+      "C": 0.1,
+      "legacy": true
+    },
+    {
+      "name": "el_ba_C0.01",
+      "indices": [
+        0,
+        1
+      ],
+      "C": 0.01,
+      "legacy": false
+    },
+    {
+      "name": "el_ba_C0.1",
+      "indices": [
+        0,
+        1
+      ],
+      "C": 0.1,
+      "legacy": false
+    },
+    {
+      "name": "el_expression_C0.01",
+      "indices": [
+        0,
+        2
+      ],
+      "C": 0.01,
+      "legacy": false
+    },
+    {
+      "name": "el_expression_C0.1",
+      "indices": [
+        0,
+        2
+      ],
+      "C": 0.1,
+      "legacy": false
+    },
+    {
+      "name": "el_ba_expression_C0.01",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "C": 0.01,
+      "legacy": false
+    },
+    {
+      "name": "el_ba_expression_C0.1",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "C": 0.1,
+      "legacy": false
+    },
+    {
+      "name": "el_ba_expression_bounded_mutation_C0.01",
+      "indices": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "C": 0.01,
+      "legacy": false
+    },
+    {
+      "name": "el_ba_expression_bounded_mutation_C0.1",
+      "indices": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "C": 0.1,
+      "legacy": false
+    }
+  ],
+  "constraints": "EL and BA nonincreasing log-rank effects; expression/mutation nondecreasing; training min/max rank bounds; training 1/99 percentile expression/mutation bounds; training-only medians/scales and missing indicators",
+  "selection": "inner macro AP over positive patients; require improvement >0.005 over EL baseline and no decrease in macro positive-patient recall@10; else retain EL baseline; fixed candidate order resolves ties",
+  "metrics": "nested out-of-fold pooled AUROC/AP/Brier plus macro AP over positive patients, recall@10 and precision@10; deterministic feature/identity hash tie breaks",
+  "bootstrap": "1000 paired patient resamples of outer out-of-fold metrics; descriptive internal intervals, not external-validation guarantees",
+  "calibration": "final model Platt scaling on the original 11 NCI calibration patients only; report raw and calibrated separately",
+  "secondary": "HiTIDE, NCI-test, TESLA and former 12-patient reserve are all inspected data, used only after development freeze; no winner selection from these outcomes",
+  "promotion": "none; report improvement only where supported, retain baseline fallback; original case scorer unchanged",
+  "limitations": "prior development reuse, assay/candidate-selection shifts, scarce positives and unresolved donor/upstream-model aliases; no clinical or canine validation",
+  "created_utc": "2026-11-23T15:54:00.010426+00:00",
+  "code_hash": "35a7aeab282bc71a32d38987b48137cae8d7bcd72fa49d5151f6f064d84f4603",
+  "cache_manifest_sha256": "3715a443197c432a92a2143e680e9f7a20106dffa49bc138d81508912d305d21",
+  "runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.7.2"
+  }
+}

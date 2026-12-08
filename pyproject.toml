@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g2t-workbench"
+version = "0.2.0"
+description = "Auditable research-use-only genome-to-therapy candidate workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Genome-to-Therapy Workbench contributors"}]
+dependencies = []
+
+[project.scripts]
+g2t = "g2t.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

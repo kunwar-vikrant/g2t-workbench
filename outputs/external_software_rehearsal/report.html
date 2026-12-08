@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Fixed model cohort evaluation</title><style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#182333}
+h1,h2{line-height:1.2}.notice{background:#fff3d7;border-left:5px solid #ad6500;padding:16px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid #ddd}
+th{background:#edf1f5}code{overflow-wrap:anywhere}li{margin:8px 0}</style>
+<h1>Fixed model cohort evaluation</h1><p class="notice">SYNTHETIC SOFTWARE REHEARSAL — NOT BIOLOGICAL EVIDENCE</p>
+<p>The saved model was applied without retraining. Higher model outputs are research priorities, not probabilities of treatment success.</p>
+<h2>Outcome coverage</h2><p>28 of 32 candidates have assay labels;
+4 remain unknown. Missing-outcome policy: <code>screened_only</code>.</p>
+<h2>Assayed subset</h2><table><tr><th>Screened-only metric</th><th>Model, all assayed rows</th><th>Model, expression-paired rows</th><th>Expression, paired rows</th></tr><tr><td>auroc</td><td>0.8438</td><td>0.8438</td><td>1.0000</td></tr><tr><td>average_precision</td><td>0.4347</td><td>0.4347</td><td>1.0000</td></tr><tr><td>macro_precision_at_k</td><td>0.2500</td><td>0.2500</td><td>0.3333</td></tr><tr><td>macro_recall_at_k</td><td>0.7500</td><td>0.7500</td><td>1.0000</td></tr></table><p>Check baseline coverage in the JSON report. Baseline comparisons and paired model metrics use exactly the same available rows.</p>
+<h2>Top 3 per patient from all candidates</h2>
+<p>12 selections: 3 observed positives and 4 unknown outcomes.
+Without assigning unknown labels, selection precision is bounded by 25.0%–58.3%.</p>
+<h2>How to interpret this</h2><ul><li>Curator equivalence statements are declarations, not verified scientific equivalence.</li><li>Source-specific deciles may not transfer across cohorts; prediction probabilities are not clinically calibrated.</li><li>Whole-window checks can miss shared embedded epitopes; unknown patient aliases/predictor training overlap need independent review.</li><li>No known overlap is not proof of independence; local registry administrators remain trusted.</li><li>Software checks are not experimental evidence or proof of patient benefit, safety, or manufacturing suitability.</li><li>Assayed-only ranking is a selected population; unknown labels are never negatives. Full-cohort top-k coverage is separate.</li><li>Top-k counts assay mutation units, not necessarily distinct peptide sequences. Ties use deterministic record IDs.</li><li>Artifact hashes and equivalence/identity declarations require independent scientific oversight; no automated pass/fail clinical claim.</li></ul>
+<h2>Provenance</h2><p>Run: <code>external-rehearsal-run</code><br>
+Model SHA-256: <code>ddd73788404adac392900b96b3e9de1a930f522c0be103b02b0114d3916546df</code><br>
+Frozen predictions SHA-256: <code>b46be7d4b64de3062a4b76b127663776d5c04ca433a01e0c5b81b06078e8998b</code></p>
+<p>The JSON report contains per-patient metrics, calibration, paired confidence intervals and feature QC.
+No research partner, independent blinding or patient benefit is established by this report.</p></html>

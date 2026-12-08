@@ -1,0 +1,21 @@
+Completed mutation-specific AlphaGenome 2 pilot on the prepared IMPROVE bladder cohort.
+
+All 24 patients were retained. Of 4,857 prepared candidates, 4,850 had verified reference bases and exact target-gene predictions. One candidate had a GRCh38 reference mismatch and six lacked the exact model gene. These exclusions were applied to every arm before joining assay outcomes.
+
+Each model selected ten candidates per patient, giving 240 nominations. EL-only recovered 11 assay positives. EL plus measured RNA recovered 12. The mutation-specific addition recovered 12 at every prespecified fixed regularization setting and in nested patient-held-out tuning.
+
+The nested result used exactly the same 240 nominations as the existing RNA model. This experiment provides no measured top-ten benefit from the added mutation-RNA-effect feature.
+
+The reference context was bladder urothelial cells with a supported imputed RNA track. This reused public cohort supplies retrospective evidence. The source methods and sequence overlap audit remain relevant when interpreting generalization.
+
+Run commands from the repository root. Existing artifacts are protected against replacement. Completed results are in result_summary.json, evaluation.json and nested_evaluation.json.
+
+work/alphagenome2-venv/bin/python scripts/alphagenome2_improve_pilot.py predict
+work/alphagenome2-venv/bin/python scripts/alphagenome2_improve_pilot.py features
+work/alphagenome2-venv/bin/python scripts/alphagenome2_improve_pilot.py evaluate
+
+Source study
+https://doi.org/10.3389/fimmu.2024.1360281
+
+AlphaGenome variant scorer documentation
+https://www.alphagenomedocs.com/colabs/v2/score_variant.html

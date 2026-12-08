@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/g2t/case.schema.json",
+  "title": "G2T neoantigen research case",
+  "type": "object",
+  "required": ["case", "candidates"],
+  "properties": {
+    "case": {
+      "type": "object",
+      "required": ["case_id", "indication", "genome_build", "matched_normal", "tumor_rna", "consent_code", "hla_alleles"],
+      "properties": {
+        "case_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"},
+        "indication": {"type": "string", "minLength": 1},
+        "genome_build": {"enum": ["GRCh38", "T2T-CHM13", "HPRC"]},
+        "matched_normal": {"const": true},
+        "tumor_rna": {"const": true},
+        "consent_code": {"type": "string", "minLength": 1},
+        "hla_alleles": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/hla"}, "uniqueItems": true},
+        "data_class": {"enum": ["research", "public_reference", "synthetic"]},
+        "pipeline_version": {"type": "string", "minLength": 1},
+        "evidence": {"type": "object", "propertyNames": {"enum": ["matched_normal", "tumor_rna", "genome_build", "hla_alleles", "consent_code"]}, "additionalProperties": {"$ref": "#/$defs/evidence"}}
+      },
+      "additionalProperties": false
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {"$ref": "#/$defs/candidate"}
+    },
+    "source_provenance": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hla": {"type": "string", "pattern": "^HLA-(?:A|B|C|DRB[1345]|DPA1|DPB1|DQA1|DQB1)\\*[0-9]{2,3}:[0-9]{2,3}(?::[0-9]{2,3})?$"},
+    "unitInterval": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "evidence": {
+      "type": "object",
+      "required": ["kind", "source", "method", "version", "artifact_sha256"],
+      "properties": {
+        "kind": {"enum": ["prediction", "measurement", "review", "synthetic"]},
+        "source": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "calibration_id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "candidate_id", "gene", "event_type", "hla_alleles",
+        "variant_confidence", "rna_expression", "mutant_allele_expression",
+        "cancer_cell_fraction", "clonal_prevalence", "mhc1_binding", "mhc2_binding", "mhc1_presentation",
+        "mhc2_presentation", "immunogenicity", "tumor_specificity",
+        "normal_tissue_safety", "essentiality", "evidence_strength",
+        "manufacturability", "self_similarity_risk", "escape_risk", "uncertainty"
+      ],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "gene": {"type": "string", "minLength": 1},
+        "event_type": {"enum": ["snv", "indel", "frameshift", "fusion", "splice", "structural_variant", "viral", "other"]},
+        "protein_change": {"type": "string"},
+        "peptide": {"type": ["string", "null"], "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{8,30}$"},
+        "hla_alleles": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/hla"}, "uniqueItems": true},
+        "tumor_clones": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "variant_confidence": {"$ref": "#/$defs/unitInterval"},
+        "rna_expression": {"$ref": "#/$defs/unitInterval"},
+        "mutant_allele_expression": {"$ref": "#/$defs/unitInterval"},
+        "cancer_cell_fraction": {"$ref": "#/$defs/unitInterval"},
+        "clonal_prevalence": {"$ref": "#/$defs/unitInterval"},
+        "mhc1_presentation": {"$ref": "#/$defs/unitInterval"},
+        "mhc1_binding": {"$ref": "#/$defs/unitInterval"},
+        "mhc2_binding": {"$ref": "#/$defs/unitInterval"},
+        "mhc2_presentation": {"$ref": "#/$defs/unitInterval"},
+        "immunogenicity": {"$ref": "#/$defs/unitInterval"},
+        "tumor_specificity": {"$ref": "#/$defs/unitInterval"},
+        "normal_tissue_safety": {"$ref": "#/$defs/unitInterval"},
+        "essentiality": {"$ref": "#/$defs/unitInterval"},
+        "evidence_strength": {"$ref": "#/$defs/unitInterval"},
+        "manufacturability": {"$ref": "#/$defs/unitInterval"},
+        "self_similarity_risk": {"$ref": "#/$defs/unitInterval"},
+        "escape_risk": {"$ref": "#/$defs/unitInterval"},
+        "uncertainty": {"$ref": "#/$defs/unitInterval"},
+        "annotations": {"type": "object", "properties": {"missing_features": {"type": "array", "items": {"type": "string"}}}},
+        "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/evidence"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

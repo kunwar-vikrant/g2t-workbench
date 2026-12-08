@@ -1,0 +1,333 @@
+{
+  "closest_actionable_gap": "For BNT221 clinical patients, obtain exact patient/gene/variant-linked quantitative tumor RNA expression, units, sample timepoint and normalization provenance; regenerate EL ranks on exact short peptide-HLA units; finish patient/sequence overlap audit and freeze nominations before outcome decoding.",
+  "comparison_run": false,
+  "confirmed_hit_gain": null,
+  "date": "2026-11-25",
+  "downloaded_source_studies_checked": [
+    {
+      "candidate_counts": {
+        "NVB02": 131,
+        "NVB05": 97,
+        "NVB08": 159,
+        "NVB10": 173
+      },
+      "observed_fields": [
+        "Patient",
+        "Peptide Sequence",
+        "HLA"
+      ],
+      "publication": "https://doi.org/10.1158/2326-6066.CIR-23-0959",
+      "reasons": [
+        "The public candidate table has no numeric RNA expression or EL percentile columns.",
+        "An exact candidate-linked assay-call join and normalization provenance would also need verification.",
+        "EL ranks could be regenerated; the missing patient-linked RNA values cannot be reconstructed from this peptide list."
+      ],
+      "source": {
+        "bytes": 39546,
+        "file": "work/fresh_peptide_external_20261125/gbm_table4.xlsx",
+        "sha256": "cc1ee16b576a0520e6582e6cbcdff88271f9b372182edfe7b4e9ef567ed6d0bf",
+        "source_url": "https://ndownloader.figshare.com/files/48972610"
+      },
+      "status": "not_qualified",
+      "study": "Skadborg-CA209-9UP-2024"
+    },
+    {
+      "observed_fields": [
+        "Patient ID",
+        "group_p",
+        "peptide_seq",
+        "peptide_wt",
+        "gene",
+        "protein_change",
+        "variant_class",
+        "bb_classi_hla",
+        "Vessel info",
+        "Detected in Vessel",
+        "Detected in DP",
+        "Detected pre-infusion",
+        "Detected Post-infusion",
+        "bb_classi_peptide",
+        "bb_classii_hla"
+      ],
+      "publication": "https://doi.org/10.1038/s41591-024-03418-4",
+      "reasons": [
+        "Individual CD8 assay columns are present, but this table contains no patient-linked RNA expression values.",
+        "A separate clinical-trial cohort is not the previously evaluated NEO-STIM research-scale panel; it still needs patient alias and sequence overlap adjudication before a new test.",
+        "The public article lists genomic/custom analysis access restrictions beyond its supplements. No unprovided expression value was imputed."
+      ],
+      "source": {
+        "bytes": 72312,
+        "file": "work/fresh_peptide_external_20261125/bnt221_clinical_peptides.xlsx",
+        "sha256": "249acef97aeb5af67d96a3da4ab4187e8cd93159b143a0c1f8cbb30ffa37b5af",
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-024-03418-4/MediaObjects/41591_2024_3418_MOESM3_ESM.xlsx"
+      },
+      "source_short_peptide_rows_by_patient_before_deduplication": {
+        "NAC01": 33,
+        "NAC02": 38,
+        "NAC03": 39,
+        "NAC04": 33,
+        "NAC05": 34,
+        "NAC06": 33,
+        "NAC07": 32,
+        "NAC08": 37,
+        "NAC09": 34,
+        "NVD01": 39,
+        "NVD02": 39,
+        "NVD03": 37
+      },
+      "status": "not_qualified",
+      "study": "Borgers-BNT221-clinical-2025"
+    },
+    {
+      "all_assayed_peptide_rows": 70,
+      "observed_fields": [
+        "accel_id",
+        "gene_name",
+        "mt_epitope_seq",
+        "wt_epitope_seq",
+        "peptide_length",
+        "table_name",
+        "mutation",
+        "protein_position",
+        "Obs_I",
+        "Obs_II",
+        "median_mt_score",
+        "median_wt_score",
+        "median_fold_change",
+        "rank_percent",
+        "mean_sfc_mt",
+        "mean_sfc_wt",
+        "elispot_response"
+      ],
+      "patients_with_more_than_ten_short_class_I_candidates": 0,
+      "publication": "https://doi.org/10.1038/s41698-026-01539-2",
+      "reasons": [
+        "Every patient has at most ten assayed short class-I candidates, leaving no top-ten selection freedom in the eligible panels.",
+        "The rank_percent field is a composite pVACseq ranking, not a NetMHCpan EL percentile; median_mt_score is IC50, also not EL rank.",
+        "The tested-peptide table itself does not contain RNA expression; annotation units would need verification in the other prediction tables."
+      ],
+      "short_class_I_assayed_candidates_by_patient": {
+        "A116": 8,
+        "A119": 10,
+        "A134": 9,
+        "A144": 8,
+        "A147": 10,
+        "A148": 7
+      },
+      "source": {
+        "bytes": 8949,
+        "file": "work/fresh_peptide_external_20261125/lung_tested_neoantigens.csv",
+        "sha256": "9d91bbe5f4da1a09a79e6168f8708a63f22eaa27fc439c3d64dd6b24fcb3d968",
+        "source_url": "https://raw.githubusercontent.com/ab604/lung-neoantigen-supplement/main/Supplementary-Data-S9-nsclc-tested-neoantigens-2024-05-11.csv"
+      },
+      "status": "not_qualified_for_informative_top10",
+      "study": "Nicholas-NSCLC-2026"
+    },
+    {
+      "CRC135_candidate_rows": 126,
+      "CRC135_individual_second_round_candidates_N011_to_N020": 10,
+      "publication": "https://doi.org/10.1126/sciadv.ado6491",
+      "reasons": [
+        "CRC135 has quantitative TPM and NetMHCpan 4.1 rank annotations, but the broad first-round T-cell screen uses pools of IVTT products.",
+        "The reviewed second-round material identifies individual results for N011-N020. Pool-negative results were not converted to individual-peptide negatives.",
+        "A fully matched individual assay panel with more than ten candidates and verified EL score semantics was not established. The immunopeptidome rows are presentation measurements, not additional T-cell assay labels."
+      ],
+      "source": {
+        "bytes": 5591295,
+        "file": "work/fresh_peptide_external_20261125/nessie_supplement_bundle.zip",
+        "sha256": "4cad1c21a72987bd0b01d9b5d90cc4856757598d3da9b2a07fe93fa3fbb6102b",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11409964/supplementaryFiles?includeInlineImage=false"
+      },
+      "status": "not_qualified_for_same_complete_individual_panel",
+      "study": "Tokita-NESSIE-2024"
+    },
+    {
+      "CESC1_ranking_source_fields": [
+        "Peptide",
+        "MS detected",
+        "Tested",
+        "Original Top50",
+        "Re-ordering of top 50 by ML",
+        "ML Top50",
+        "pTuneos Top50",
+        "pVACseq Top50"
+      ],
+      "positive_table_fields": [
+        "Patient",
+        "Rank\n(per type)*",
+        "Peptide",
+        "Predicted HLA",
+        "MS detected",
+        "Tumor rejecting",
+        "CD4/CD8 response (GMP_prerep_facs_type)",
+        "Elispot PreRep\nIFNg producing cells / 10^6 TILs (background substracted)",
+        "Elispot Rep\nIFNg producing cells / 10^6 TILs (background substracted)",
+        "Type",
+        "Gene",
+        "Mutation",
+        "WT peptide (For Neoantigens)",
+        "",
+        ""
+      ],
+      "publication": "https://doi.org/10.1038/s41587-024-02420-y",
+      "reasons": [
+        "Supplementary Table S4 enumerates immunogenic peptides. CESC1 source data contain tool-prioritization ranks and tested indicators, not the complete patient-specific RNA-plus-EL input panel.",
+        "RNA values for other genes or samples in the workbook do not supply missing CESC1 candidate measurements. Tool ranks and untested peptides were not substituted for EL percentiles and assay negatives.",
+        "The NCI benchmark reused in this article is already part of this project and cannot be a fresh test."
+      ],
+      "sources": [
+        {
+          "bytes": 35097,
+          "file": "work/fresh_peptide_external_20261125/neodisc_tables.xlsx",
+          "sha256": "4b31f0fbd7484da91852adf7be07d883c44093edcb4cd77e68a661211ed84d91",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-024-02420-y/MediaObjects/41587_2024_2420_MOESM3_ESM.xlsx"
+        },
+        {
+          "bytes": 4480898,
+          "file": "work/fresh_peptide_external_20261125/neodisc_source_data.xlsx",
+          "sha256": "b40fc690ce82e22a6b1a59da3018f22f2b78d91cb7a9fbf3fb1cad9f4dcdb3c4",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-024-02420-y/MediaObjects/41587_2024_2420_MOESM5_ESM.xlsx"
+        }
+      ],
+      "status": "not_qualified",
+      "study": "Huber-NeoDisc-2024"
+    },
+    {
+      "publication": "https://doi.org/10.1038/s41591-026-04717-8",
+      "reasons": [
+        "The vaccine table's IMP stimuli are long peptides. A response to a long peptide cannot be assigned to every predicted short HLA-I core.",
+        "A sufficiently large directly assayed, patient-linked class-I short peptide panel with matching RNA and EL features was not verified."
+      ],
+      "source": {
+        "bytes": 186657,
+        "file": "work/fresh_peptide_external_20261125/ovarian_neovax_tables.xlsx",
+        "sha256": "e10ba0c7907c2090319eeac3b0573931c611306ead6509cd600b7549005ade71",
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04717-8/MediaObjects/41591_2026_4717_MOESM4_ESM.xlsx"
+      },
+      "status": "not_qualified_for_same_endpoint",
+      "study": "Ovarian-NeoVax-2026",
+      "vaccine_peptide_length_counts": {
+        "17": 2,
+        "18": 1,
+        "19": 4,
+        "20": 3,
+        "21": 4,
+        "22": 13,
+        "23": 121,
+        "24": 2,
+        "25": 8,
+        "26": 3,
+        "32": 1
+      }
+    },
+    {
+      "publication": "https://doi.org/10.1038/s41467-023-39225-7",
+      "reasons": [
+        "Table S3 has peptide sequences, HLA and measured TPM for two patients, but its FI column is a T2 binding assay, not a T-cell recognition label.",
+        "Table S2 reports selected tetramer measurements rather than complete mapped positive-negative calls for those panels. Unlisted peptides were not assigned negative labels.",
+        "EL percentiles would require regeneration and assay thresholds and peptide-ID mapping need adjudication."
+      ],
+      "sources": [
+        {
+          "bytes": 1062968,
+          "file": "work/fresh_peptide_external_20261125/li_neot_supplement.pdf",
+          "sha256": "ecdb9a21536c27a807b532c62bf9a5cad3568a133c4083b238b78af4edb2be35",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-39225-7/MediaObjects/41467_2023_39225_MOESM1_ESM.pdf"
+        },
+        {
+          "bytes": 7618213,
+          "file": "work/fresh_peptide_external_20261125/li_neot_source.xlsx",
+          "sha256": "13088f78ac8979958aaee670f75b45ea3d22600c5da3cdb6708def9774413c36",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-39225-7/MediaObjects/41467_2023_39225_MOESM4_ESM.xlsx"
+        }
+      ],
+      "status": "not_qualified_for_complete_T_cell_labels",
+      "study": "Li-NeoT-2023",
+      "table_S3_peptide_rows_by_patient": {
+        "C004": 13,
+        "C005": 11
+      }
+    }
+  ],
+  "frozen_models_unchanged": true,
+  "interpretation": "This search produced no new estimate of peptide-feature benefit. Missing eligibility is not a negative biological result. Earlier gains remain exploratory.",
+  "new_model_trained_or_tuned": false,
+  "other_primary_literature_checks": [
+    {
+      "gap": "Allogeneic vaccine/cell-line RNA and TCGA expression context do not supply patient-matched tumor RNA for an independent private-neoantigen panel; several tumor-only results reuse an older publication.",
+      "study": "VACCIMEL-2025",
+      "url": "https://doi.org/10.3389/fimmu.2024.1496204"
+    },
+    {
+      "gap": "Large first cohort screened peptide pools; measured RNA described for separate UC cohort. Complete short peptide-HLA/RNA/individual assay join not verified.",
+      "study": "Nonmetastatic-bladder-2025",
+      "url": "https://doi.org/10.3389/fimmu.2025.1627914"
+    },
+    {
+      "gap": "HLA-II credentialing and mixed TIL/pool endpoints are not a matched class-I individual peptide benchmark.",
+      "study": "SNAP-TIL-2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13348959/"
+    },
+    {
+      "gap": "Human functional screens use 25-mer stimuli; short-core computational predictions cannot serve as individual assay labels.",
+      "study": "Public-CRC-2026",
+      "url": "https://doi.org/10.3389/fimmu.2026.1686224"
+    }
+  ],
+  "prior_used_study_exclusion_evidence": [
+    "outputs/research_outreach_20261123/reserve_outcome_access.json: Ketelaars reserve was evaluated by v03",
+    "scripts/develop_assay_ranker_v04.py: full IMPROVE, NCI, HiTIDE, TESLA and former reserve are inspected",
+    "outputs/public_cohort_screen_20261124/qualification.json: earlier screened public candidates and missing fields"
+  ],
+  "protocol_sha256": "a63e47489cd4f58b1ee027fc0251b749458d8324033506c509cb47fd2e660579",
+  "qualification_code_sha256": "9b377515d2a87cd3aeaaec170adc03733746698c364e2c7bbc4914976f79d46f",
+  "status": "no_complete_fresh_independent_cohort_verified",
+  "unused_same_study_extension": {
+    "audits": {
+      "Muller-HiTIDE-test.json.gz": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "Muller-NCI-test.json.gz": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "Muller-NCI-train.json.gz": {
+        "matching_target_rows": 1,
+        "patients_with_any_match": [
+          "PT05"
+        ]
+      },
+      "Muller-TESLA-test.json.gz": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "all_IMPROVE_development": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "prior_CEDAR": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "prior_Ketelaars": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "prior_NEO_STIM_research": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      },
+      "prior_patient_cohorts": {
+        "matching_target_rows": 0,
+        "patients_with_any_match": []
+      }
+    },
+    "candidate_counts": {
+      "PT05": 29,
+      "PT06": 24
+    },
+    "decision": "Not used as a replacement for a new independent-study test. PT05 has a near-sequence warning against prior NCI training data. PT06 is one unused donor from the same source paper; absence of sequence matches does not establish independent patient provenance.",
+    "scope": "Feature-only qualification of same-study PT05/PT06, not a new independent-study result"
+  }
+}

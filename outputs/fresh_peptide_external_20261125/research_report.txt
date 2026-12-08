@@ -1,0 +1,176 @@
+Search for a fresh independent human test of the peptide recognition model
+25 November 2026
+
+Outcome
+
+No complete new independent-study cohort was verified for an informative
+comparison of the frozen peptide augmentation with the existing RNA model.
+No new ranking-benefit estimate was calculated. This is a data-qualification
+result, not evidence that the peptide features improve or fail to improve.
+
+The existing RNA weights, the already fitted bladder-only peptide model,
+their transformations, and scorer hashes were locked in protocol.json before
+the new source review. No model was trained, retuned, or promoted.
+
+What was checked
+
+Downloaded supplements from seven studies were inspected. qualification.json
+records exact source URLs, SHA-256 hashes, field inventories, counts, and the
+reason each source did not meet the requirements. The public literature
+review also checked several additional studies. This is not an exhaustive
+claim about every dataset that exists.
+
+1. BNT221 clinical trial, Borgers et al., Nature Medicine 2025
+   https://doi.org/10.1038/s41591-024-03418-4
+
+   This separate clinical-trial supplement contains individual CD8 detection
+   fields for nine dosed patients (NAC01-NAC09) and three not-dosed patients
+   (NVD01-NVD03). There are 32-39 short-peptide source rows per patient before
+   deduplication. The table includes peptide, gene, mutation, HLA, vessel,
+   product, pre-infusion, and post-infusion detection fields.
+
+   It contains no quantitative patient-matched RNA expression column. The
+   article's data availability statement restricts additional datasets/custom
+   analyses beyond those supplied. HLA EL percentiles could be regenerated,
+   but a valid comparison with the existing RNA model requires the matching
+   RNA values. No population-average expression or expression from another
+   patient was substituted.
+
+   This is the most actionable candidate found. It still needs patient-alias
+   and sequence-overlap adjudication before being called independent. It is
+   not the already evaluated seven-patient NEO-STIM research-scale panel.
+
+2. Recurrent glioblastoma, Skadborg et al., CA209-9UP, 2024
+   https://doi.org/10.1158/2326-6066.CIR-23-0959
+
+   The original public Table S4 has 560 short candidate rows across four
+   patients, NVB02 (131), NVB05 (97), NVB08 (159), and NVB10 (173). Its fields
+   are Patient, Peptide Sequence, and HLA. The original and republished table
+   metadata have the same MD5, which was verified against the download.
+
+   The public list lacks numeric RNA and EL columns. A candidate-linked
+   assay-call join would need verification too. The paper describes measured
+   RNA and NetMHCpan 4.1, but mentioning an assay or sequencing method does
+   not supply the patient-specific measurements needed by this comparison.
+
+3. NSCLC immunopeptidomics, Nicholas et al., 2026
+   https://doi.org/10.1038/s41698-026-01539-2
+   https://github.com/ab604/lung-neoantigen-supplement
+
+   The authors provide a genuinely useful tested-peptide table. It mixes
+   class-I short peptides and class-II long peptides. Restricting to the
+   current model's short class-I units leaves the following counts:
+
+     A119 10, A147 10, A148 7, A116 8, A134 9, A144 8.
+
+   Every patient has at most ten candidates, so a top-ten test has no
+   selection freedom in the otherwise eligible panels. Selecting all ten
+   would force the two models to agree regardless of their ranking quality.
+   The rank_percent column is a composite pVACseq rank, not an EL percentile.
+   IC50 columns are also not EL ranks. These were not substituted for EL.
+
+4. NESSIE, Tokita et al., colorectal/endometrial cancer, 2024
+   https://doi.org/10.1126/sciadv.ado6491
+
+   The CRC135 prediction table contains 126 candidates with quantitative
+   gene TPM and NetMHCpan 4.1 rank annotations. However, the broad initial
+   functional screen uses pools of IVTT products. The reviewed individual
+   second-round screen identifies results for N011-N020, ten candidates.
+   Pool-negative measurements were not silently converted to individual
+   peptide-negative T-cell assay calls. Immunopeptidome observations were
+   not treated as T-cell recognition labels. A complete informative panel
+   with compatible individual outcomes and verified EL semantics was not
+   established from these materials.
+
+5. NeoDisc, Huber et al., 2024/2025
+   https://doi.org/10.1038/s41587-024-02420-y
+
+   The paper reports a CESC-1 short-peptide screening panel. Supplementary
+   Table S4 enumerates immunogenic peptides. The CESC1 source-data sheet has
+   tested flags and several tools' prioritization ranks, without the complete
+   candidate-linked RNA and EL measurements needed here. Other samples' RNA
+   data in the workbook do not fill that gap. The NCI benchmark reused in
+   the paper was already evaluated in this project.
+
+6. Ovarian cancer NeoVax trial, Nature Medicine, October 2026
+   https://doi.org/10.1038/s41591-026-04717-8
+
+   The vaccine table contains 162 canonical long peptide sequences spanning
+   17-32 amino acids. A positive response to a long vaccine peptide does not
+   identify which predicted short HLA-I core was recognized. A sufficiently
+   large directly assayed short peptide-HLA panel with compatible RNA and
+   EL values was not verified. Long-peptide responses were not assigned to
+   predicted short cores.
+
+7. Neo-T therapy, Li et al., 2023
+   https://doi.org/10.1038/s41467-023-39225-7
+
+   Table S3 supplies peptide, HLA, measured TPM, and binding annotations for
+   C004 (13 peptides) and C005 (11). Its FI column is a T2 binding assay, not a
+   T-cell recognition call. Selected tetramer measurements are listed
+   separately, with incomplete peptide mapping and no complete matched
+   positive-negative outcome panel established. Unlisted peptides were not
+   assigned negative results. EL ranks and assay thresholds would also need
+   verification.
+
+Prior-source exclusions
+
+The Ketelaars cohort originally described as a reserve was subsequently used
+in the v03 experiment. Its outcome-access record explicitly says it is no
+longer untouched. NCI, TESLA, HiTIDE, Ott, Carreno, Stronen, CEDAR, and the
+full IMPROVE development data are also previously used/inspected. None was
+relabelled as a new confirmation cohort.
+
+Two previously unevaluated NEO-STIM therapeutic-scale donor panels were
+checked using features only, PT05 (29 units) and PT06 (24). PT05 has one
+sequence-family warning against prior NCI training data. PT06 has no detected
+sequence match in the checked sources, but is one donor from the same paper.
+This does not establish a new independent-study validation cohort. No model
+comparison was run on those donors as a substitute for the requested test.
+
+The additional literature checks include VACCIMEL (cell-line/TCGA expression
+and alloantigen context), nonmetastatic bladder cancer (pooled screens and
+different RNA-described cohorts), SNAP-TIL (HLA-II and mixed endpoints), and
+public CRC neoantigens (long-peptide stimuli). The specific gaps are retained
+in qualification.json.
+
+What is needed to complete the most promising test
+
+For the BNT221 clinical cohort, obtain a pseudonymous patient/gene/variant
+table with numeric tumor RNA expression, units, sample timepoint, reference
+annotation and normalization method. Gene-level and mutant-allele expression
+must be distinguished. The existing CD8 supplement can supply the candidate
+identities and assay fields once its exact short-peptide/HLA mapping and
+endpoint are adjudicated. Then audit donor/sequence overlap, regenerate the
+EL ranks, lock predictions, and join outcomes using the unchanged protocol.
+Do not select a fitting coefficient from those new outcomes.
+
+Reproduction and verification
+
+From the repository root:
+
+PYTHONPATH=src work/alphagenome2-venv/bin/python scripts/qualify_fresh_peptide_sources.py
+
+This command is local-only and preserves the downloaded original workbooks.
+It verifies the original model freezes, checks the GBM download against the
+authors' public checksum, verifies the lung source against the Git blob
+digest, and reproduces field and eligibility counts. It does not decode
+target outcomes, call prediction APIs, or fit models. Source-availability
+screens are not biological validation.
+
+The initial audit and its runner were preserved before a JSON serialization
+fix. The corrected script stores peptide-length dictionary keys as strings
+so deterministic replay matches the JSON representation. This change does
+not alter eligibility or scientific findings.
+
+Files
+  protocol.json: fixed comparison rules and original model/scorer digests
+  qualification.json: source metadata, observed fields, counts, and gaps
+  unused_same_study_donor_feature_overlap.json: separate feature-only check
+  verification.json: independent recount and unchanged-model checks
+
+Interpretation
+
+The earlier 12-to-16 and 18-to-20 gains remain exploratory results on reused
+cohorts. This search has neither confirmed nor refuted them on a fresh
+independent complete cohort. No clinical or canine benefit was measured.

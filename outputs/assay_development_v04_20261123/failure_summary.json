@@ -1,0 +1,518 @@
+{
+  "scope": "Post-failure diagnosis on inspected data; counterfactual feature changes do not establish biological causes or fresh validation.",
+  "feature_statistics": {
+    "NCI_fit": {
+      "log10_EL_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.6989700043360187,
+          -0.6878023334884318,
+          1.319647288183423,
+          1.9610887197678961,
+          1.9978274454924545
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 4812,
+        "positive_median": -0.9101092420815085
+      },
+      "log10_BA_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.3010299956639813,
+          -0.7033348097384688,
+          1.3212876651698633,
+          1.978573076852349,
+          1.9965948455920186
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 4838,
+        "positive_median": -0.9048621717215195
+      },
+      "log1p_expression_TPM": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.0,
+          0.0,
+          2.449676629882126,
+          6.640638941278777,
+          9.617783522467976
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 2387,
+        "positive_median": 4.1960748033241
+      },
+      "length": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          8.0,
+          8.0,
+          10.0,
+          12.0,
+          12.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 0,
+        "positive_median": 9.0
+      },
+      "hydrophobic_fraction": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.0,
+          0.0,
+          0.4,
+          0.8,
+          1.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 2383,
+        "positive_median": 0.4444444444444444
+      },
+      "mutant_WT_difference_fraction": {
+        "missing": 369,
+        "quantiles_0_1_50_99_100": [
+          0.08333333333333333,
+          0.08333333333333333,
+          0.1,
+          0.125,
+          0.625
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 461,
+        "positive_median": 0.1111111111111111
+      }
+    },
+    "NCI_calibration": {
+      "log10_EL_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.6989700043360187,
+          -0.7144426909922262,
+          1.330129562487524,
+          1.966146427789134,
+          1.9968923884967629
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 1065,
+        "positive_median": -2.0
+      },
+      "log10_BA_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.154901959985743,
+          -0.7328282715969862,
+          1.3202501718864335,
+          1.9770245140668399,
+          1.9931407215538575
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 934,
+        "positive_median": -1.4685210829577449
+      },
+      "log1p_expression_TPM": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.0,
+          0.0,
+          2.092826561289958,
+          6.684841701221982,
+          9.023019941606982
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 557,
+        "positive_median": 3.413567225376222
+      },
+      "length": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          8.0,
+          8.0,
+          10.0,
+          12.0,
+          12.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 0,
+        "positive_median": 9.0
+      },
+      "hydrophobic_fraction": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.0,
+          0.0,
+          0.4,
+          0.8,
+          1.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 477,
+        "positive_median": 0.4444444444444444
+      },
+      "mutant_WT_difference_fraction": {
+        "missing": 73,
+        "quantiles_0_1_50_99_100": [
+          0.08333333333333333,
+          0.08333333333333333,
+          0.1,
+          0.125,
+          0.5
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 134,
+        "positive_median": 0.1111111111111111
+      }
+    },
+    "inspected_reserved": {
+      "log10_EL_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.5228787452803374,
+          -1.9404688056148631,
+          0.24600590407602907,
+          1.8504191854142984,
+          2.0000043429231047
+        ],
+        "outside_training_min_max": 1,
+        "outside_training_1_99_percentiles": 205,
+        "positive_median": -0.7594507517174003
+      },
+      "log10_BA_rank": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          -2.221848749616356,
+          -1.7356721629645866,
+          0.19755621315353647,
+          1.934771184759237,
+          1.980852938698814
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 181,
+        "positive_median": -0.9244530386074693
+      },
+      "log1p_expression_TPM": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.0007597113462419786,
+          0.002502865218083418,
+          2.6558262422018104,
+          7.391611648800377,
+          7.391611648800377
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 85,
+        "positive_median": 2.3715801378119687
+      },
+      "length": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          9.0,
+          9.0,
+          10.0,
+          11.0,
+          11.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 0,
+        "positive_median": 9.0
+      },
+      "hydrophobic_fraction": {
+        "missing": 0,
+        "quantiles_0_1_50_99_100": [
+          0.09090909090909091,
+          0.1111111111111111,
+          0.45454545454545453,
+          0.9090909090909091,
+          1.0
+        ],
+        "outside_training_min_max": 0,
+        "outside_training_1_99_percentiles": 38,
+        "positive_median": 0.5555555555555556
+      },
+      "mutant_WT_difference_fraction": {
+        "missing": 26,
+        "quantiles_0_1_50_99_100": [
+          0.09090909090909091,
+          0.09090909090909091,
+          0.1,
+          1.0,
+          1.0
+        ],
+        "outside_training_min_max": 154,
+        "outside_training_1_99_percentiles": 225,
+        "positive_median": 0.1111111111111111
+      }
+    }
+  },
+  "baseline": {
+    "rows": 1249,
+    "patients": 12,
+    "positives": 9,
+    "prevalence": 0.007205764611689352,
+    "auroc": 0.789336917562724,
+    "average_precision": 0.017540239278282334,
+    "brier": 0.03406819958838436,
+    "mean_score": 0.04585812170629893
+  },
+  "feature_perturbations_diagnostic_only": {
+    "log10_EL_rank": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7930107526881721,
+        "average_precision": 0.01827705768814833,
+        "brier": 0.02765417417828253,
+        "mean_score": 0.04029522083217179
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.6126344086021506,
+        "average_precision": 0.00954083863950426,
+        "brier": 0.007222184836544009,
+        "mean_score": 0.001122628182585981
+      }
+    },
+    "log10_BA_rank": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7862007168458782,
+        "average_precision": 0.017261860371904997,
+        "brier": 0.03374455291895246,
+        "mean_score": 0.04551908673151382
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7809139784946236,
+        "average_precision": 0.016733265247341998,
+        "brier": 0.01827941207790264,
+        "mean_score": 0.025128528854219047
+      }
+    },
+    "log1p_expression_TPM": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.789516129032258,
+        "average_precision": 0.01755337563065759,
+        "brier": 0.03406819029772629,
+        "mean_score": 0.04585580810741488
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7837813620071684,
+        "average_precision": 0.01737720115808841,
+        "brier": 0.03752111987388493,
+        "mean_score": 0.049057576729522046
+      }
+    },
+    "length": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.789336917562724,
+        "average_precision": 0.017540239278282334,
+        "brier": 0.03406819958838436,
+        "mean_score": 0.04585812170629893
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7869175627240144,
+        "average_precision": 0.01731236583294933,
+        "brier": 0.03355026763849276,
+        "mean_score": 0.045290027733187445
+      }
+    },
+    "hydrophobic_fraction": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7895161290322581,
+        "average_precision": 0.017557292450451917,
+        "brier": 0.03406814508177154,
+        "mean_score": 0.04585490572049726
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.7828853046594981,
+        "average_precision": 0.01698730312738176,
+        "brier": 0.032806736476363764,
+        "mean_score": 0.0441898294499596
+      }
+    },
+    "mutant_WT_difference_fraction": {
+      "clip_training_1_99_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.8884408602150538,
+        "average_precision": 0.16264932078817493,
+        "brier": 0.007041813694331527,
+        "mean_score": 0.002330039496489466
+      },
+      "replace_with_training_median_diagnostic": {
+        "rows": 1249,
+        "patients": 12,
+        "positives": 9,
+        "prevalence": 0.007205764611689352,
+        "auroc": 0.8834229390681003,
+        "average_precision": 0.15916159828798,
+        "brier": 0.007053083814758018,
+        "mean_score": 0.002236950569229675
+      }
+    }
+  },
+  "mean_logit_contribution_top20": {
+    "log10_EL_rank": 6.313177797687538,
+    "log10_BA_rank": 1.3948905936071534,
+    "log1p_expression_TPM": -0.45320883289952507,
+    "length": 0.05160240870207881,
+    "hydrophobic_fraction": 0.08965409494050737,
+    "mutant_WT_difference_fraction": 6.7311705607943235
+  },
+  "per_patient": [
+    {
+      "patient": "PBMC#02",
+      "rows": 18,
+      "positives": 0,
+      "high_score_negatives_0_1": 0,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#03",
+      "rows": 62,
+      "positives": 0,
+      "high_score_negatives_0_1": 17,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#04",
+      "rows": 17,
+      "positives": 1,
+      "high_score_negatives_0_1": 6,
+      "positive_scores": [
+        0.0012094874288757452
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#05",
+      "rows": 109,
+      "positives": 2,
+      "high_score_negatives_0_1": 10,
+      "positive_scores": [
+        0.0064793330123150295,
+        0.05484017840764147
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#06",
+      "rows": 159,
+      "positives": 1,
+      "high_score_negatives_0_1": 2,
+      "positive_scores": [
+        0.0038991314483835323
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#07",
+      "rows": 137,
+      "positives": 1,
+      "high_score_negatives_0_1": 23,
+      "positive_scores": [
+        0.004815348625668754
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#08",
+      "rows": 84,
+      "positives": 0,
+      "high_score_negatives_0_1": 3,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#09",
+      "rows": 134,
+      "positives": 1,
+      "high_score_negatives_0_1": 25,
+      "positive_scores": [
+        0.010238297818687472
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#10",
+      "rows": 132,
+      "positives": 0,
+      "high_score_negatives_0_1": 4,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#12",
+      "rows": 159,
+      "positives": 3,
+      "high_score_negatives_0_1": 21,
+      "positive_scores": [
+        0.037463454731426274,
+        0.004860154042725967,
+        0.006319934683359673
+      ],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "PBMC#13",
+      "rows": 142,
+      "positives": 0,
+      "high_score_negatives_0_1": 1,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    },
+    {
+      "patient": "TIL#01",
+      "rows": 96,
+      "positives": 0,
+      "high_score_negatives_0_1": 0,
+      "positive_scores": [],
+      "top10_known_hits": 0
+    }
+  ],
+  "training_missing_indicators_zero_variance": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "old_input_scores_reproduced": true
+}

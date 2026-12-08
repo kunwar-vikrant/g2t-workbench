@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "G2T sequencing manifest",
+  "type": "object",
+  "required": ["case_id", "genome_build", "samples"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "genome_build": {"enum": ["GRCh38", "T2T-CHM13", "HPRC"]},
+    "samples": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["sample_id", "role", "assay", "files", "checksum"],
+        "properties": {
+          "sample_id": {"type": "string"},
+          "role": {"enum": ["tumor", "matched_normal", "tumor_rna", "ctdna", "immunopeptidomics"]},
+          "assay": {"enum": ["WES", "WGS", "RNA_SEQ", "PANEL", "LC_MS_MS"]},
+          "files": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "checksum": {"type": "string", "pattern": "^sha256:[a-fA-F0-9]{64}$"},
+          "collection_timepoint": {"type": "string"}
+        }
+      }
+    }
+  }
+}

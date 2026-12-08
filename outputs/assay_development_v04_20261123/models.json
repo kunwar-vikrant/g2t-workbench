@@ -1,0 +1,364 @@
+{
+  "selected": {
+    "model": {
+      "kind": "bounded_monotone_lr",
+      "species": "human",
+      "endpoint": "experimental_peptide_hla_assay",
+      "spec": {
+        "name": "el_expression_C0.1",
+        "indices": [
+          0,
+          2
+        ],
+        "C": 0.1,
+        "legacy": false
+      },
+      "indices": [
+        0,
+        2
+      ],
+      "medians": [
+        1.319647288183423,
+        2.449676629882126
+      ],
+      "lower": [
+        -2.6989700043360187,
+        0.0
+      ],
+      "upper": [
+        1.9978274454924545,
+        6.640638941278777
+      ],
+      "training_rows": 242422,
+      "training_positives": 70,
+      "probability_scope": "uncalibrated research score",
+      "mean": [
+        1.1873539055522142,
+        2.466745204065277,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.5920127425679022,
+        1.846675570781354,
+        1.0,
+        1.0
+      ],
+      "coef": [
+        -1.3780959210318333,
+        0.6707211813173869,
+        0.0,
+        0.0
+      ],
+      "intercept": -10.243269495868915,
+      "optimizer": {
+        "success": true,
+        "iterations": 14,
+        "objective": 0.001700390117314556
+      }
+    },
+    "calibration": {
+      "slope": 1.093893220867219,
+      "intercept": -0.09781314256015868,
+      "scope": "NCI calibration patients only; transportability unestablished"
+    },
+    "calibration_metrics": {
+      "rows": 49081,
+      "patients": 11,
+      "positives": 9,
+      "prevalence": 0.00018337034697744545,
+      "auroc": 0.9955779263123574,
+      "average_precision": 0.27484171824803816,
+      "brier": 0.0001663778094016379,
+      "mean_score": 0.000158786760943755,
+      "macro_patient_ap": 0.6533624622969393,
+      "macro_positive_patient_recall10": 0.7222222222222222,
+      "macro_all_patient_precision10": 0.05454545454545454,
+      "positive_patients": 6,
+      "per_patient": [
+        {
+          "patient": "Muller-NCI-train_2369",
+          "rows": 7640,
+          "positives": 3,
+          "ap": 0.07295255155941391,
+          "recall10": 0.3333333333333333,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 2.933530574653588
+        },
+        {
+          "patient": "Muller-NCI-train_2591",
+          "rows": 8722,
+          "positives": 1,
+          "ap": 0.013888888888888888,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 1.0417826530283216
+        },
+        {
+          "patient": "Muller-NCI-train_3309",
+          "rows": 90,
+          "positives": 2,
+          "ap": 0.8333333333333333,
+          "recall10": 1.0,
+          "precision10": 0.2,
+          "hits10": 2,
+          "brier_sum": 1.7793870134739191
+        },
+        {
+          "patient": "Muller-NCI-train_4069",
+          "rows": 526,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.0016284420641737743
+        },
+        {
+          "patient": "Muller-NCI-train_4071",
+          "rows": 2341,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.018306516314306888
+        },
+        {
+          "patient": "Muller-NCI-train_4129",
+          "rows": 4324,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.0258908275286571
+        },
+        {
+          "patient": "Muller-NCI-train_4258",
+          "rows": 6206,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.0040265252777052125
+        },
+        {
+          "patient": "Muller-NCI-train_4275",
+          "rows": 3327,
+          "positives": 1,
+          "ap": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.7979622867788106
+        },
+        {
+          "patient": "Muller-NCI-train_4281",
+          "rows": 3583,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.04258545300628098
+        },
+        {
+          "patient": "Muller-NCI-train_4301",
+          "rows": 7625,
+          "positives": 1,
+          "ap": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.6521812368037394
+        },
+        {
+          "patient": "Muller-NCI-train_4326",
+          "rows": 4697,
+          "positives": 1,
+          "ap": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.8687077343122863
+        }
+      ]
+    }
+  },
+  "el_baseline": {
+    "model": {
+      "kind": "legacy_el_only",
+      "model": {
+        "kind": "el_only_lr",
+        "species": "human",
+        "endpoint": "t_cell_recognition",
+        "medians": [
+          1.319647288183423,
+          1.3212876651698633,
+          2.449676629882126,
+          10.0,
+          0.4,
+          0.1
+        ],
+        "mean": [
+          1.1873539055524505,
+          0.0
+        ],
+        "scale": [
+          0.5920127425678966,
+          1.0
+        ],
+        "coef": [
+          -1.3602966575067665,
+          0.0
+        ],
+        "intercept": -9.944998837153431,
+        "training_rows": 242422,
+        "training_positives": 70
+      },
+      "spec": {
+        "name": "el_baseline",
+        "indices": [
+          0
+        ],
+        "C": 0.1,
+        "legacy": true
+      }
+    },
+    "calibration": {
+      "slope": 1.1010768381189233,
+      "intercept": -0.10802697372732015,
+      "scope": "NCI calibration patients only; transportability unestablished"
+    },
+    "calibration_metrics": {
+      "rows": 49081,
+      "patients": 11,
+      "positives": 9,
+      "prevalence": 0.00018337034697744545,
+      "auroc": 0.9946258106002971,
+      "average_precision": 0.11045090489735648,
+      "brier": 0.00017396877317798974,
+      "mean_score": 0.00016871688009746557,
+      "macro_patient_ap": 0.3356594342226526,
+      "macro_positive_patient_recall10": 0.7222222222222222,
+      "macro_all_patient_precision10": 0.05454545454545454,
+      "positive_patients": 6,
+      "per_patient": [
+        {
+          "patient": "Muller-NCI-train_2369",
+          "rows": 7640,
+          "positives": 3,
+          "ap": 0.08579568579568579,
+          "recall10": 0.3333333333333333,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 2.935561372124489
+        },
+        {
+          "patient": "Muller-NCI-train_2591",
+          "rows": 8722,
+          "positives": 1,
+          "ap": 0.011494252873563218,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 1.0303811441788784
+        },
+        {
+          "patient": "Muller-NCI-train_3309",
+          "rows": 90,
+          "positives": 2,
+          "ap": 0.75,
+          "recall10": 1.0,
+          "precision10": 0.2,
+          "hits10": 2,
+          "brier_sum": 1.8131628295042233
+        },
+        {
+          "patient": "Muller-NCI-train_4069",
+          "rows": 526,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.0013929075797187186
+        },
+        {
+          "patient": "Muller-NCI-train_4071",
+          "rows": 2341,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.005181947952924596
+        },
+        {
+          "patient": "Muller-NCI-train_4129",
+          "rows": 4324,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.026293682592344107
+        },
+        {
+          "patient": "Muller-NCI-train_4258",
+          "rows": 6206,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.00985651508362294
+        },
+        {
+          "patient": "Muller-NCI-train_4275",
+          "rows": 3327,
+          "positives": 1,
+          "ap": 0.3333333333333333,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.908844586804465
+        },
+        {
+          "patient": "Muller-NCI-train_4281",
+          "rows": 3583,
+          "positives": 0,
+          "ap": null,
+          "recall10": null,
+          "precision10": 0.0,
+          "hits10": 0,
+          "brier_sum": 0.05962643029173429
+        },
+        {
+          "patient": "Muller-NCI-train_4301",
+          "rows": 7625,
+          "positives": 1,
+          "ap": 0.3333333333333333,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.8861766652398436
+        },
+        {
+          "patient": "Muller-NCI-train_4326",
+          "rows": 4697,
+          "positives": 1,
+          "ap": 0.5,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "hits10": 1,
+          "brier_sum": 0.8620832749966719
+        }
+      ]
+    }
+  }
+}

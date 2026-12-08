@@ -1,0 +1,24 @@
+Blinded research assay handoff
+
+Use assay_list.json to resolve each unit_ref in your approved study registry.
+Work by blind_id and keep it attached to the returned call. List order is
+randomized. Apply the study's approved endpoint and final call rule, identified
+by the references in the list. Use your site's agreed QC and batch procedures.
+
+Copy results_template.json to returned_results.json before editing. Preserve
+study_id, run_id, mode, and all blind IDs. Return exactly one row for every
+issued blind ID, including units that could not be assessed. Keep the original
+list, template, and freeze receipt with the study materials.
+
+Each result row has four fields.
+
+  blind_id          Identifier from the template
+  status            "positive", "negative", "indeterminate", "failed",
+                    or "not_tested" according to the locked study call rule
+  assay_batch_ref   Opaque batch identifier. May be null for not_tested.
+  reason_code       Site-approved code. Required for indeterminate, failed,
+                    and not_tested. May be null for positive or negative.
+
+Keep batch logs, repeat details, identities, and raw measurements at the site.
+Record any deviations and complete the lab's blinded sign-off on final calls.
+Return the completed JSON and sign-off through the study's approved channel.

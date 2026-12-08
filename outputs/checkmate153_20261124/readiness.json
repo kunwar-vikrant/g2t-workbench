@@ -1,0 +1,100 @@
+{
+  "access": {
+    "access_requested": false,
+    "controlled_dataset": "https://ega-archive.org/datasets/EGAD00001011302",
+    "data_access_committee": "EGAC00001003387",
+    "official_application_guide": "https://www.ega-archive.org/access/request-data/how-to-request-data/",
+    "public_sample_index": "https://metadata.ega-archive.org/studies/EGAS00001007509/samples?limit=100",
+    "public_sample_index_sha256": "40cb6599b24b27af1dd8414e5acee3b5760f352d91c503a55f55d8225ace69d2",
+    "request_scope": [
+      "Ask the study authors for a pseudonym-linked table of measured tumor RNA abundance in TPM for the tetramer panel, preferably variant or peptide-associated TPM.",
+      "Ask for tumor collection time point, stable variant or transcript identifiers, quantification method and QC, and sample-to-assay patient mapping.",
+      "Ask specifically whether the two assay patients with public RNA QC records and no RNA entry in the archive have shareable, usable expression data.",
+      "If processed expression cannot be released, ask whether suitable raw RNA and a sample crosswalk for those patients can be provided via approved access."
+    ],
+    "rna_study": "https://ega-archive.org/studies/EGAS00001007509",
+    "study_code": "https://github.com/PreranabParthasarathy/Checkmate153_Immunogenicity_NatureMedicine",
+    "study_code_check": "The RNA analysis references a raw counts CSV that is absent from the public repository. The paper points to the controlled EGA reads and its public supplements."
+  },
+  "as_of": "2026-11-24",
+  "comparison": {
+    "assay_outcomes_read_for_evaluation": false,
+    "minimum_candidates_and_nominations_per_patient_per_arm": 10,
+    "minimum_patients": 8,
+    "nomination_and_evaluation_run": false,
+    "remaining_gate": "Measured compatible tumor RNA with time point linkage for at least eight independently eligible patients. Before nomination, verify endpoint compatibility, time-point rules and overlap with previous work. Use the frozen v04 weights and response-free candidate features to freeze the two lists before joining assay calls."
+  },
+  "coverage": {
+    "archive_or_qc_metadata": {
+      "assay_patients_with_at_least_ten_candidate_keys": 8,
+      "listed_samples": 43,
+      "of_those_with_on_treatment_sample": 5,
+      "of_those_with_pretreatment_sample": 6
+    },
+    "assay_patients": 14,
+    "assay_patients_with_at_least_ten_candidate_keys": 13,
+    "controlled_raw_rna_metadata": {
+      "assay_patients_with_at_least_ten_candidate_keys": 6,
+      "listed_samples": 36,
+      "of_those_with_on_treatment_sample": 4,
+      "of_those_with_pretreatment_sample": 5
+    },
+    "patient_peptide_hla_keys": 497,
+    "public_raw_counts": {
+      "assay_patients_with_at_least_ten_candidate_keys": 3,
+      "listed_samples": 20,
+      "of_those_with_on_treatment_sample": 3,
+      "of_those_with_pretreatment_sample": 3
+    },
+    "public_rnaseq_qc_metadata": {
+      "assay_patients_with_at_least_ten_candidate_keys": 8,
+      "listed_samples": 43,
+      "of_those_with_on_treatment_sample": 5,
+      "of_those_with_pretreatment_sample": 6
+    },
+    "qc_rows_for_assay_patients_entirely_absent_from_archive": {
+      "assay_patients_with_at_least_ten_candidate_keys": 2,
+      "listed_samples": 2,
+      "of_those_with_on_treatment_sample": 1,
+      "of_those_with_pretreatment_sample": 1
+    }
+  },
+  "coverage_interpretation": "Counts are candidate coverage, before RNA eligibility or assay call adjudication. The 36 RNA archive sample aliases match only six assay patients at either time point and five with pretreatment RNA. Two additional QC entries from two assay patients bring the combined candidate coverage to eight, but do not contain expression. Each time point alone falls below eight.",
+  "public_assay_scope": "Canonical 8\u201312-residue mutant peptides listed in the public tetramer panel, keyed by patient, sequence and actual assay HLA. The preceding MHC binding screen measured a different endpoint.",
+  "publication": "https://doi.org/10.1038/s41591-024-03240-y",
+  "ranks": {
+    "batches": 19,
+    "file": "el_ranks.json",
+    "method": "IEDB NetMHCpan 4.1 EL",
+    "public_control_percentile": 39.0,
+    "published_score_audit": {
+      "match_within_0.001_percentile": 9,
+      "median_absolute_difference_percentile": 0.12769999999999998,
+      "same_peptide_and_hla_scores_compared": 496
+    },
+    "published_score_interpretation": "The MT.Score column does not reproduce the exact EL ranks used in the prior comparison. Regenerated EL ranks key on the actual assay allele.",
+    "sha256": "68afaad3d35def1e9ea8c4c31dac548bdde1f98b05a90902e570300b8c7754b2",
+    "unique_peptide_hla_pairs": 497
+  },
+  "sources": [
+    {
+      "filename": "alban-table1.xlsx",
+      "sha256": "a055b38e7003a21688db89e4bd375eb6a611c6b95a22d39de320c2806238c5b6",
+      "sheets": [
+        "CountTableBMS153",
+        "BMS153_RNAseqQC"
+      ],
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-024-03240-y/MediaObjects/41591_2024_3240_MOESM3_ESM.xlsx"
+    },
+    {
+      "filename": "alban-table2.xlsx",
+      "sha256": "2d3c5293220bc2e4398c919a32126059a84c8d9d1a1cdf7383ef7ecb3add9c36",
+      "sheets": [
+        "maf"
+      ],
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-024-03240-y/MediaObjects/41591_2024_3240_MOESM4_ESM.xlsx"
+    }
+  ],
+  "status": "blocked_on_measured_patient_matched_expression",
+  "study": "CheckMate 153 (CA209-153)"
+}

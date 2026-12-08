@@ -1,0 +1,178 @@
+AlphaGenome follow-up and peptide recognition experiment
+25 November 2026
+
+Result
+
+Adding two peptide chemistry features to the frozen EL-plus-measured-RNA score
+recovered four additional assay-positive candidates in nested bladder evaluation
+and two in bladder-to-NEO-STIM transfer. This is an exploratory signal on reused
+public human data. It does not establish a reproducible clinical benefit.
+The production model and prior frozen experiments were not changed.
+
+Why the previous AlphaGenome additions did not change the top ten
+
+1. In the 24-patient bladder pilot's nested fit, the nonnegative AlphaGenome
+   coefficient was zero in 23 folds. The remaining coefficient was 0.0001295,
+   giving a within-panel logit contribution range of 0.00633 compared with a
+   0.03073 baseline gap between candidates ten and eleven.
+2. In NEO-STIM, one coefficient was zero and the others were approximately
+   0.00082 to 0.00201. Their panel-wide logit contribution ranges were below
+   0.0021. Every patient with more than ten candidates had a larger baseline
+   cutoff gap. One patient had exactly ten candidates and no selection freedom.
+3. The original additions minimized patient-weighted probability loss with
+   regularization. A fitted intercept cannot affect within-patient ordering.
+   Small effects can improve that objective without changing any nominations.
+4. Feature/endpoint alignment is a possible biological explanation, not an
+   established cause. The NEO-STIM pilot predicted reference-gene activity in a
+   melanocyte context, not mutation-specific expression in the patient's tumor.
+   The bladder pilot used exact-mutation RNA effects in a bladder urothelial
+   context. Both used supported imputed cell-context tracks. Neither feature
+   directly represents that patient's T-cell repertoire or tumor immune state.
+   The assay endpoint is T-cell recognition. These data cannot distinguish
+   biological irrelevance, domain mismatch, and inadequate statistical power.
+
+Controls tested before the recognition model
+
+All counts are confirmed assay-positive candidates in ten nominations per
+patient. Every method used the same original eligible panels and assay calls.
+
+Analysis                              Existing RNA   Tested control
+NEO-STIM local RNA reweighting             18/70          17/70
+Bladder local RNA reweighting              12/240         11/240
+Bladder-trained RNA reweighting -> NEO     18/70          16/70
+NEO-STIM signed AlphaGenome weighting      18/70          18/70
+Bladder signed AlphaGenome weighting       12/240         10/240
+
+The RNA multiplier grid was 1, 0.5, 2, 0.25, 4, 0.125, 8, 0.
+The signed AlphaGenome grid was 0, +/-0.1, +/-0.25, +/-0.5, +/-1, +/-2.
+Local selection used other patients' confirmed top-ten hits after overlap
+purging. Ties retained the baseline setting. These finite-grid controls found
+no benefit. They do not establish that every possible AlphaGenome model fails.
+
+Recognition model and rationale
+
+The published IMPROVE study identified peptide hydrophobicity and aromatic
+residues as informative for T-cell recognition.
+https://doi.org/10.3389/fimmu.2024.1360281
+
+The tested model adds two features to the frozen RNA logit score:
+  - Mean Kyte-Doolittle hydropathy in peptide positions four to penultimate.
+  - Fraction of F, W, and Y residues in the same segment.
+
+This fixed segment is an approximate recognition-related proxy. It is not a
+structural determination of HLA-specific anchor positions or TCR contacts.
+The experiment is not an implementation of the published IMPROVE model.
+
+Two signed coefficients were fitted using within-patient positive-negative
+pairwise logistic ranking loss. Each informative patient received equal
+weight. Feature centering and scaling used training rows only. Original RNA
+coefficients, clipping, eligible candidates, assay decoders, and nomination
+tie rules were held fixed. These output scores are ranks, not calibrated
+probabilities of response.
+
+Regularization C was selected from 0, 0.1, 1, 10 using three deterministic
+patient-group inner folds, maximizing confirmed hits at ten. C=0 reproduces
+the original RNA model, with smaller C preferred on ties. Outer bladder
+evaluation held out each of 24 patients. Fitting purged the held-out patient,
+identical genomic variants when available, and exact, single-edit and
+I/L-equivalent peptide families at both inner and outer split boundaries.
+
+For transfer, all NEO-STIM sequence families were excluded from bladder
+fitting and selection. None matched. C=10 and the bladder-only fitted model
+were saved in transfer_lock.json before scoring NEO-STIM. Target assay labels
+were not used to fit its coefficients or choose C. Target outcomes had been
+inspected in earlier project work, so this is not a fresh blinded test.
+
+Results of the recognition model
+
+Analysis                         Patients  Existing RNA  New ranker  Difference
+Bladder nested patient-held-out      24       12/240       16/240       +4
+Bladder-trained -> NEO-STIM            7       18/70        20/70        +2
+
+Bladder precision at ten increased from 5.0% to 6.67%, or 1.67 percentage
+points. Four patients gained one hit each, twenty tied, and none lost hits.
+NEO-STIM increased from 25.71% to 28.57%, or 2.86 percentage points. Two
+patients gained one hit each, five tied, and none lost hits. All selected
+candidates had interpretable assay calls. These are separate tests and
+should not be pooled as 31 independent validation patients.
+
+Patient-level gains
+  BC-1249   0 -> 1
+  BC-2278   0 -> 1
+  BC-2389   0 -> 1
+  BC-9517   2 -> 3
+  PT02      3 -> 4
+  PT07      7 -> 8
+
+The model changed 57 of 240 bladder nominations and 9 of 70 NEO-STIM
+nominations. Per-patient counts, fitted models, selection objectives, and
+full nominee IDs are in evaluation.json. Added and removed candidates with
+their source assay calls are in nomination_changes.json.
+
+Uncertainty and interpretation
+
+These cohorts were reused, and the recognition hypothesis was chosen after
+the other controls failed. The source paper informing feature selection
+included the bladder cohort. Nested fitting prevents direct held-out label
+use in fitting but cannot erase feature-selection bias or earlier inspection.
+NEO-STIM transfer is encouraging, but its seven patients were already known.
+
+Two-sided patient sign tests are descriptive and unadjusted, p=0.125 for
+bladder and p=0.5 for NEO-STIM. The fixed-fold patient bootstrap intervals in
+evaluation.json also omit adaptive-analysis and full model-selection
+uncertainty. The gain is too small to establish reliable superiority.
+Most bladder assay-positive candidates remain outside the selected lists.
+
+The findings apply to the exact eligible panels of 4,850 bladder and 177
+NEO-STIM candidate peptide-HLA units. The bladder panel is the prior
+mutation-pilot common-complete SNV subset, not all possible tumor mutations.
+Candidate preselection, assay conditions, and EL predictor versions differ
+across cohorts. Cross-study patient identity and pretrained predictor
+overlap are not completely resolved by peptide purging. Earlier audits also
+reported some bladder sequence matches to NCI archives used elsewhere in
+the project. The frozen RNA comparator was held constant here.
+
+These are human retrospective T-cell assay results. They do not measure
+cancer regression, vaccine safety, canine performance, or treatment efficacy.
+Keep the current RNA model as the default and freeze this challenger for
+evaluation on genuinely new patient data or a prospective blinded lab panel.
+
+Verification completed
+
+Six behavioral tests passed. They check learning of a known synthetic
+recognition signal, exact baseline recovery with zero added coefficients,
+fixed preprocessing at inference, rejection of invalid sequences, overlap
+purging, inner-fold separation, and absence of held-out label access during
+training and selection.
+
+The separate verifier checked frozen dependency hashes, re-extracted assay
+calls from the original artifacts, refitted every saved outer model using
+training-only labels, independently replayed every nomination, and directly
+recounted every assay-positive hit. Baseline nomination sets match exactly.
+All checks passed. Details and hashes are in verification.json.
+
+Frozen files and reproduction
+
+Run from the repository root.
+Use the existing work/alphagenome2-venv environment. No API key or network
+connection is needed. Preserve all cached source data and frozen files.
+The evaluate commands verify freezes and accept only identical existing
+artifacts. Do not rerun declare/freeze to silently replace a previous freeze.
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 work/alphagenome2-venv/bin/python scripts/investigate_ag2_and_reweight_rna.py evaluate
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 work/alphagenome2-venv/bin/python scripts/test_central_peptide_recognition.py evaluate
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 work/alphagenome2-venv/bin/python scripts/verify_central_peptide_experiment.py
+
+work/alphagenome2-venv/bin/python -m unittest discover -s tests -p 'test_central_peptide_ranker.py' -v
+
+Related artifacts
+  outputs/ag2_failure_and_rna_reweight_20261125/failure_audit.json
+  outputs/ag2_failure_and_rna_reweight_20261125/evaluation.json
+  outputs/central_peptide_ranker_20261125/plan.json
+  outputs/central_peptide_ranker_20261125/freeze.json
+  outputs/central_peptide_ranker_20261125/transfer_lock.json
+  outputs/central_peptide_ranker_20261125/evaluation.json
+  outputs/central_peptide_ranker_20261125/verification.json
+  outputs/central_peptide_ranker_20261125/nomination_changes.json

@@ -1,0 +1,19 @@
+{
+  "study_id": "DEMO-PAIRED",
+  "mode": "demo",
+  "species": "human",
+  "cohort_id": "DEMO-COHORT",
+  "eligibility_rule_ref": "DEMO-ELIGIBILITY",
+  "candidate_pool_ref": "DEMO-POOL",
+  "donor_overlap_review_ref": "DEMO-OVERLAP",
+  "el_predictor_ref": "DEMO-EL",
+  "expression_method_ref": "DEMO-EXPRESSION",
+  "expression_review_ref": "DEMO-EXPRESSION-REVIEW",
+  "assay_endpoint_ref": "DEMO-ENDPOINT",
+  "assay_call_rule_ref": "DEMO-CALL",
+  "analysis_design_ref": "DEMO-DESIGN",
+  "target_patients": 3,
+  "min_mean_gain": 0.25,
+  "min_interpretable_fraction": 0.8,
+  "k": 10
+}

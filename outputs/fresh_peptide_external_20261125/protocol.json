@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "eligibility": "Human cancer autologous individual class-I short peptide-HLA recognition panel; canonical 8-12mers; measured tumor RNA TPM; exact EL percentile and allele; at least ten complete units per patient; assessed positives and negatives or explicit unresolved calls, never computational pseudo-labels",
+  "frozen_files": {
+    "handoff/blinded_comparison/compare.py": {
+      "sha256": "0a30b4a863114120cfc0f45507cb87069a0c153d88ebfed44d2e8bae694b1a03"
+    },
+    "handoff/blinded_comparison/weights.json": {
+      "sha256": "6c4414725b32aa3be2f682e6e4b5bd7818a75909217f2fee69633f8fec422097"
+    },
+    "outputs/central_peptide_ranker_20261125/freeze.json": {
+      "sha256": "b0cd06d424931803b5a711ea3f8bc2ea9516a8d495167f12fa8d6510ed442a50"
+    },
+    "outputs/central_peptide_ranker_20261125/transfer_lock.json": {
+      "sha256": "591d64b5983818f5809204f50c46a6708b66cabab7a9b1632a385037f87ca5d8"
+    },
+    "scripts/test_central_peptide_recognition.py": {
+      "sha256": "351d4bd1c29412aeda9d0cdb7f71a0aa2ce4bb1d355c362b51a72cb7fd740c82"
+    }
+  },
+  "independence": "Exclude known previously evaluated study/patient cohorts. Audit target patients and sequences against fitting/development and previously inspected sources. Primary analysis excludes an entire target patient on exact/one-edit/I-L peptide or known patient alias overlap; report full-cohort sensitivity separately if useful. No outcome-based cohort or patient inclusion",
+  "limitations": "Public dataset outcomes may occur in paper descriptions and cannot supply prospective blinding. Pretrained binding-predictor overlap and undeclared cross-study patient aliases may remain unresolved",
+  "models": "Use the already fitted bladder-only transfer_lock model exactly; no retraining, refitting, coefficient or regularization selection on new target data",
+  "primary_endpoint": "Difference in confirmed positive patient-peptide-HLA assay units in ten nominations per eligible patient",
+  "purpose": "Fresh external evaluation of frozen peptide recognition augmentation against existing EL-plus-measured-RNA model",
+  "ranking": "Original logit and peptide features unchanged; original g2t-blinded-v1 study/patient/unit SHA tie rule; same eligible panel for both arms",
+  "selection_and_reporting": "Choose sources using field availability and provenance only; freeze candidate features and nominations before target assay joining; report every eligible new source evaluated regardless of direction",
+  "uncertainty": "Patient-level paired counts, descriptive bootstrap and exact sign test, unresolved bounds; distinguish conditional assay recognition from clinical benefit"
+}

@@ -1,0 +1,26 @@
+The prepared pilot uses the seven previously evaluated NEO-STIM patients, 177 exact peptide–HLA units and 113 genes.
+
+The new feature is AlphaGenome 2 reference-gene RNA activity in the melanocyte reference condition UBERON:0002097_CL:0000148. The condition has been verified against the live API catalog. The selected RNA track is imputed_supported. Inputs are centered on each gene transcription start site, with chromosome-edge padding handled by the API. The measured variant RNA TPM remains an input to the existing v04 challenger. DNA variant-effect modeling requires the separate IMPROVE input preparation.
+
+The AlphaGenome client is installed in work/alphagenome2-venv. No GPU is needed.
+
+Configure ALPHA_GENOME_API_KEY in the runner's environment or in work/alphagenome2_pilot/api.env. The runner also accepts ALPHAGENOME_API_KEY. The project key file is private to this local workspace and excluded by the existing work/ ignore rule.
+
+Run these commands from the repository root after access is configured.
+
+work/alphagenome2-venv/bin/python scripts/alphagenome2_pilot.py predict
+work/alphagenome2-venv/bin/python scripts/alphagenome2_pilot.py evaluate
+
+Prediction requests contain reference genomic intervals and the reference condition. Assay labels and patient identifiers remain local. Prediction files are cached individually and checked against the input/code freeze on resumption. The full candidate panel must have valid predictions before evaluation.
+
+The evaluator compares the frozen v04 EL-only model, the frozen v04 EL-plus-measured-RNA model, and the v04 challenger augmented with one AlphaGenome feature. For each test patient, augmentation is fitted on other patients after excluding identical or I/L-equivalent test peptides. The feature scale is estimated from training patients. All models nominate ten candidates per test patient using the original tie rule. The output includes paired hit differences, uncertainty intervals and unresolved-call bounds.
+
+This is an exploratory retrospective comparison. These patient outcomes were inspected in previous work. The source panel was preselected and assayed after in vitro stimulation. The reference condition is a melanoma-lineage proxy. The pilot measures any additional ranking value of predicted reference-gene activity. The test does not establish patient-specific variant expression prediction or clinical effectiveness.
+
+The verified baseline replay gives 18 confirmed hits and 52 negatives in 70 nominations for each existing model. The constant-feature software regression is recorded separately. The completed live pilot retained all 177 candidates and found 18 confirmed hits in each arm. AlphaGenome augmentation selected the same 70 candidates as the existing challenger. See result_summary.json and evaluation.json for results and audit references.
+
+Official installation and key configuration
+https://www.alphagenomedocs.com/installation.html
+
+Official condition selection
+https://www.alphagenomedocs.com/colabs/v2/choosing_a_condition.html
