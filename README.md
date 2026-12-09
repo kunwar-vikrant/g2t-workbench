@@ -177,7 +177,3 @@ prevents a lightweight prototype from being mistaken for a validated sequencing 
 The current score is deterministic and explainable. It establishes the data contract, review UX, safety
 gates, and evaluation harness needed before training models on appropriately consented experimental and
 clinical outcomes.
-
-## License
-
-Apache-2.0. A formal license file should be added before public distribution.
